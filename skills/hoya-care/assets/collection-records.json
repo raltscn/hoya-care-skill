@@ -1,0 +1,5 @@
+{
+  "plant": {"plant_id":"P001","display_name":"紫罗兰球兰","scientific_name":"Hoya lacunosa (Violet)","identity_status":"provisional","identity_url":"","stage":"unknown","traits":[],"notes":""},
+  "observation": {"plant_id":"P001","branch_id":"B01","date":"YYYY-MM-DD","stage":"stable","metric":"internode_mm","unit":"mm","value":null,"method":"same branch, mature internodes, ruler","mature":true,"sample_count":null,"context":{}},
+  "source": {"claim_id":"C001","plant_id":"P001","claim":"","url":"","grade":"C","status":"unverified","checked_date":"YYYY-MM-DD","notes":""}
+}

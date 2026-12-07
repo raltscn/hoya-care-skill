@@ -6,18 +6,17 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/hoya-care"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 def sources(skill=SKILL):
-    return sorted(p for p in skill.rglob("*") if p.is_file() and
-                  p.suffix in {".md", ".py", ".csv"} and "__pycache__" not in p.parts
-                  or p.is_file() and p.name == "LICENSE")
+    return sorted((p for p in skill.rglob("*") if p.is_file() and not p.is_symlink()
+                  and "__pycache__" not in p.parts and (p.suffix in {".md", ".py", ".csv", ".json", ".yaml"} or p.name == "LICENSE")), key=lambda p: p.relative_to(skill).as_posix())
 
 def build(output, skill=SKILL):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     files = sources(skill)
-    for name, prefix in (("standard", "hoya-care/"), ("doubao", "")):
+    for name, prefix in (("standard", "hoya-care/"),):
         dest = output / f"hoya-care-{name}-v{VERSION}.zip"
         with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_STORED) as z:
             for p in files:
@@ -40,7 +39,7 @@ def build(output, skill=SKILL):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT/"dist")
+    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.3.0")
     args = parser.parse_args()
     for product in build(args.output):
         print(product)

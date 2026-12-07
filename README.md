@@ -42,10 +42,16 @@ git clone https://github.com/raltscn/hoya-care-skill.git
 
 构建：`python scripts/build_packages.py`；测试：`python -m unittest discover -s tests -v`。豆包ZIP根目录是SKILL.md；通用ZIP带hoya-care目录；无脚本平台可用合并Markdown。客户端实际执行仍需验收。
 
+## v1.3 Codex 原生增强版
+仅优先维护 Codex。新增技能界面元数据、本地 SQLite 收藏与观察档案、来源缓存/查阅日期、养护架实测区间匹配、自包含 HTML 养护图鉴。默认文字图鉴与 v1.2 计算/控养规则不变。个人数据显式授权保存于仓库之外，不自动提交或上传。
+
+- [Codex 安装与升级](docs/install.md) · [本地收藏档案](skills/hoya-care/references/collection-data.md) · [养护架匹配](skills/hoya-care/references/rack-matching.md) · [HTML 图鉴](skills/hoya-care/references/html-atlas.md)。
+- 运行 `python -m unittest discover -s tests -v`；`python scripts/build_packages.py --output build/v1.3.0` 生成标准 ZIP 与单文件参考。GitHub Actions 上传 v1.3.0 构建产物。旧 dist 下载为 v1.2 历史版本，豆包适配冻结。
+
 ## 示例与贡献
 
 [紫罗兰球兰（Violet，身份待确认）](examples/hoya-lacunosa-violet.md) · [验收用例](tests/acceptance.md)
 
 欢迎通过 Issue/PR 补充可复核的品种证据、肥料原包装、对照栽培记录。请说明条件、样本、时间、来源；不要上传无授权图片或个人信息。
 
-当前版本：1.2.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。
+当前版本：1.3.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。

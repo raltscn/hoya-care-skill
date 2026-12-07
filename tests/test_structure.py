@@ -15,13 +15,14 @@ class Structure(unittest.TestCase):
     def test_metadata_and_unique_example(self):
         s = (SKILL/"SKILL.md").read_text(encoding="utf-8")
         self.assertRegex(s, r"(?m)^name: hoya-care$")
-        self.assertRegex(s, r'(?m)^  version: "1\.2\.0"$')
+        self.assertRegex(s, r'(?m)^  version: "1\.3\.0"$')
         self.assertRegex(s, r"(?m)^description: .+")
         self.assertTrue((SKILL/"LICENSE").is_file())
+        self.assertIn("$hoya-care", (SKILL/"agents/openai.yaml").read_text(encoding="utf-8"))
         self.assertEqual([p.name for p in (ROOT/"examples").glob("*.md")], ["hoya-lacunosa-violet.md"])
     def test_relative_links(self):
         files = [ROOT/"README.md", ROOT/"README_EN.md", ROOT/"CHANGELOG.md"]
-        files += list(SKILL.rglob("*.md")) + list((ROOT/"examples").glob("*.md"))
+        files += list((ROOT/"docs").glob("*.md")) + list(SKILL.rglob("*.md")) + list((ROOT/"examples").glob("*.md"))
         for p in files:
             for link in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf-8")):
                 if link.startswith(("https://","http://","#","mailto:")):
@@ -29,7 +30,7 @@ class Structure(unittest.TestCase):
                 target = p.parent / link.split("#",1)[0]
                 self.assertTrue(target.exists(), f"{p}: {link}")
     def test_modules(self):
-        for name in ("vpd-management","leaf-texture","leaf-morphology","compact-growth","coloration","silver-splash","variegation","multi-goal","growth-stages","calculators"):
+        for name in ("vpd-management","leaf-texture","leaf-morphology","compact-growth","coloration","silver-splash","variegation","multi-goal","growth-stages","calculators","codex-workflow","collection-data","rack-matching","html-atlas"):
             self.assertTrue((SKILL/"references"/(name+".md")).is_file())
         self.assertTrue((SKILL/"assets/experiment-log.csv").is_file())
     def test_packages(self):
@@ -37,8 +38,8 @@ class Structure(unittest.TestCase):
             a,b = Path(a),Path(b)
             build.build(a)
             build.build(b)
-            for name,prefix in (("standard","hoya-care/"),("doubao","")):
-                f = f"hoya-care-{name}-v1.2.0.zip"
+            for name,prefix in (("standard","hoya-care/"),):
+                f = f"hoya-care-{name}-v1.3.0.zip"
                 self.assertEqual((a/f).read_bytes(),(b/f).read_bytes())
                 with zipfile.ZipFile(a/f) as z:
                     self.assertIsNone(z.testzip())
@@ -46,7 +47,7 @@ class Structure(unittest.TestCase):
                     self.assertEqual(set(z.namelist()),set(expected))
                     for name,data in expected.items():
                         self.assertEqual(z.read(name),data)
-            single = "hoya-care-single-v1.2.0.md"
+            single = "hoya-care-single-v1.3.0.md"
             self.assertEqual((a/single).read_bytes(),(b/single).read_bytes())
             self.assertIn("Source: references/vpd-management.md",(a/single).read_text(encoding="utf-8"))
             self.assertIn("Source: references/peters-fertilizer.md",(a/single).read_text(encoding="utf-8"))

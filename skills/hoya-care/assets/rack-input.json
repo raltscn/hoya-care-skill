@@ -1,0 +1,4 @@
+{
+  "plants": [{"id":"P001","name":"紫罗兰球兰（待核实）","basis":"D级试养，需按阶段与实株修订","limits":{"day_temp_c":null,"night_temp_c":null,"day_rh_pct":null,"night_rh_pct":null,"ppfd":null,"hours":null}}],
+  "positions": [{"id":"R01","name":"待测位置","measured_on":null,"measured":{"day_temp_c":null,"night_temp_c":null,"day_rh_pct":null,"night_rh_pct":null,"ppfd":null,"hours":null}}]
+}

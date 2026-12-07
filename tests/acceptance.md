@@ -40,3 +40,11 @@ Manual structural validation is not an end-to-end model execution or plant trial
 - Doubao root ZIP / standard folder ZIP / single markdown: follow platform abilities; no fake execution or image search, report runtime acceptance separately.
 - Experiment record: one variable, mature leaves, stop conditions; no promotion of personal results to species-wide fact.
 Run automated tests using python -m unittest discover -s tests -v. Manual client cases remain distinct.
+
+## v1.3 Codex manual acceptance
+- Install globally with current Codex skill installer; verify actual installed path and metadata, no duplicate old version. Restart/reload if needed. Run explicit $hoya-care and bare plant-name invocation; record which actually works.
+- Generate full Violet atlas and calculate VPD/DLI/fertilizer with real CLI. Verify source access status; no fake photos or claims.
+- Ask to save one plant/observation into user-selected temporary database, query trend, backup, check no private files staged. Without save request no database write. Unknown identity remains provisional.
+- Compare two rack positions with measured and missing values; no unknown position presented as confirmed suitable, no equipment actuation.
+- Export offline HTML with zero photos and authorized local PNG/JPEG; inspect print layout, missing-image behavior, escaped input and source links. Never publish without authorization.
+- CI tests verify implementation, not real Codex invocation, actual GUI rendering or Hoya biological outcome.

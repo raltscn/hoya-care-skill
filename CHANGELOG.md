@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12-07
+
+- Codex-first maintenance and agents/openai.yaml interface metadata; freeze historical Doubao package.
+- Add explicit local SQLite plant records, append-only observations, comparable trend groups, source freshness cache and backups.
+- Add measured rack-range matching and DLI/VPD envelopes; no automatic equipment control.
+- Add offline printable HTML atlas with escaped structured text and authorized local PNG/JPEG only.
+- Add JSON templates, CLI and security regression tests; preserve v1.2 calculators and sole Violet example.
+
 ## 1.2.0 — 2026-12-07
 
 - Add paired day/night air and leaf VPD, six trait-specific modules, multi-goal constraints and stage-specific care.

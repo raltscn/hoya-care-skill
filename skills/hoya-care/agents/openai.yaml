@@ -1,0 +1,7 @@
+interface:
+  display_name: "球兰收藏与精准控养"
+  short_description: "球兰品种考证、精品控养、养护架匹配、本地收藏档案与图鉴导出"
+  brand_color: "#557B55"
+  default_prompt: "使用 $hoya-care 生成球兰养护图鉴，核实身份、分目标控养参数与证据；需要时保存本地档案。"
+policy:
+  allow_implicit_invocation: true

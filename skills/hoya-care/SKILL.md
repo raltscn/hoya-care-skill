@@ -1,10 +1,10 @@
 ---
 name: hoya-care
-description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 and Hoya care requests.
+description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 本地收藏档案、养护架、控养记录、HTML养护图鉴 and Hoya care requests.
 license: MIT
 metadata:
   author: raltscn
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 # Hoya Care
 
@@ -35,3 +35,9 @@ metadata:
 - 专项模块：[腹肌纹理](references/leaf-texture.md)、[圆叶厚叶](references/leaf-morphology.md)、[矮桩](references/compact-growth.md)、[发色](references/coloration.md)、[银斑](references/silver-splash.md)、[锦化](references/variegation.md)。仅加载适用目标；健康硬约束优先，无法兼顾则分阶段。
 - 使用 [计算说明](references/calculators.md) 与 [计算脚本](scripts/hoya_calc.py)；无脚本权限时按公式计算并声明，不假装调用。计算值不是栽培最佳值。叶温未知不得冒充叶VPD实测。
 - 需长期记录时提供 [实验模板](assets/experiment-log.md) 或 [CSV](assets/experiment-log.csv)，不默认持续跟踪或存储。以正常成熟新叶验收，不能按日历强行升光。
+
+## v1.3 Codex 原生功能（按需）
+- 读取 [Codex 工作流](references/codex-workflow.md)。默认文字图鉴不变，仅在明确要求时使用新工具；使用实际安装目录绝对路径，不能声称未运行的脚本已运行。
+- 收藏与实验：按 [本地档案](references/collection-data.md) 使用 [hoya_store.py](scripts/hoya_store.py)，用户指定本地私有库；仅授权时读写、备份。身份/来源/观察分开，缓存不替代当前联网；不默认写入、上传或提交私人数据。
+- 分区：按 [养护架匹配](references/rack-matching.md) 使用 [hoya_rack.py](scripts/hoya_rack.py)，基于实测环境与阶段限制，未知不推定合适；脚本不控制设备。
+- 导出：按 [HTML 图鉴](references/html-atlas.md) 使用 [hoya_atlas.py](scripts/hoya_atlas.py) 保存自包含HTML；真实授权照片或可信来源链接，禁止伪造图像，不覆盖已有文件。公开前核查身份、授权、隐私和所有必填养护内容。
