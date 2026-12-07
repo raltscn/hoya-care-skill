@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hoya species record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "scientific_name",
+    "author",
+    "taxonomic_status",
+    "claims",
+    "sources",
+    "care_profiles",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "scientific_name": {
+      "type": "string",
+      "pattern": "^Hoya "
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxonomic_status": {
+      "enum": [
+        "accepted",
+        "unresolved"
+      ]
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "value",
+          "source_id"
+        ],
+        "properties": {
+          "field": {
+            "enum": [
+              "native_range",
+              "habit",
+              "biome",
+              "leaf_traits",
+              "synonym"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "publisher",
+          "checked_on",
+          "grade",
+          "scope",
+          "attribution"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "grade": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "care_profiles": {
+      "type": "array",
+      "maxItems": 0,
+      "description": "MVP intentionally leaves profiles empty until a separately reviewed claim-level care schema is available."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

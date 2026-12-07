@@ -41,3 +41,6 @@ metadata:
 - 收藏与实验：按 [本地档案](references/collection-data.md) 使用 [hoya_store.py](scripts/hoya_store.py)，用户指定本地私有库；仅授权时读写、备份。身份/来源/观察分开，缓存不替代当前联网；不默认写入、上传或提交私人数据。
 - 分区：按 [养护架匹配](references/rack-matching.md) 使用 [hoya_rack.py](scripts/hoya_rack.py)，基于实测环境与阶段限制，未知不推定合适；脚本不控制设备。
 - 导出：按 [HTML 图鉴](references/html-atlas.md) 使用 [hoya_atlas.py](scripts/hoya_atlas.py) 保存自包含HTML；真实授权照片或可信来源链接，禁止伪造图像，不覆盖已有文件。公开前核查身份、授权、隐私和所有必填养护内容。
+
+## 品种知识库（开发预览）
+- 先按 [知识库工作流](references/species-knowledge-base.md) 查本地公共种级事实和未确认商品名，必要时重新联网核验。缓存不证明实株或克隆身份；无匹配仍按原工作流研究。不得将私人收藏数据自动写入公开库。

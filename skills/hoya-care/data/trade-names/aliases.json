@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "trade-callistophylla-light",
+      "names": [
+        "淡味西瓜皮"
+      ],
+      "status": "provisional",
+      "candidate_species_ids": [
+        "callistophylla"
+      ],
+      "basis": "历史讨论中的暂定候选，不是正式中文名；未获得可核验的交易来源。",
+      "sources": [],
+      "required_evidence": [
+        "原始标签与来源",
+        "花部及形态证据"
+      ]
+    },
+    {
+      "id": "trade-freckles-high-splash",
+      "names": [
+        "高斑雀斑",
+        "高斑雀斑球兰"
+      ],
+      "status": "unresolved",
+      "candidate_species_ids": [],
+      "basis": "商品名和高斑性状不能证明物种或正式克隆。",
+      "sources": [],
+      "required_evidence": [
+        "原始标签与来源",
+        "花部证据",
+        "成熟叶和枝条照片"
+      ]
+    },
+    {
+      "id": "trade-violet",
+      "names": [
+        "紫罗兰球兰",
+        "Violet",
+        "Hoya lacunosa (Violet)"
+      ],
+      "status": "provisional",
+      "candidate_species_ids": [
+        "lacunosa"
+      ],
+      "basis": "沿用 v1.3 示例中暂定映射；未独立确认流通名为正式品种或同一克隆。以下来源为待复核线索，不是此次核验结果。",
+      "sources": [
+        {
+          "url": "https://hoyalibrary.org/hoyas/hoya-lacunosa/",
+          "grade": "C",
+          "status": "unverified",
+          "checked_on": null
+        },
+        {
+          "url": "https://thebeehoya.shop/products/hoya-lacunosa-violet",
+          "grade": "C",
+          "status": "unverified",
+          "checked_on": null
+        }
+      ],
+      "required_evidence": [
+        "可靠命名或育成记录",
+        "实株来源与花部证据"
+      ]
+    }
+  ]
+}

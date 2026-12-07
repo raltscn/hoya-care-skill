@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "lacunosa",
+  "scientific_name": "Hoya lacunosa",
+  "author": "Blume",
+  "taxonomic_status": "accepted",
+  "claims": [
+    {
+      "field": "native_range",
+      "value": "缅甸南部至马来群岛西部与中部",
+      "source_id": "powo"
+    },
+    {
+      "field": "habit",
+      "value": "攀援附生或石生",
+      "source_id": "powo"
+    },
+    {
+      "field": "biome",
+      "value": "湿热带",
+      "source_id": "powo"
+    }
+  ],
+  "sources": [
+    {
+      "id": "powo",
+      "url": "https://powo.science.kew.org/taxon/98519-1",
+      "publisher": "Royal Botanic Gardens, Kew / POWO",
+      "checked_on": "2026-12-07",
+      "grade": "A",
+      "scope": "accepted name, authorship, native range, habit and biome",
+      "attribution": "Taxonomy and distribution facts summarized from POWO; see original for source rights."
+    }
+  ],
+  "care_profiles": [],
+  "notes": "物种事实不等于商品克隆身份；无直接栽培数据时不预填最优参数。"
+}
