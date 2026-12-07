@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — documentation
+
+- Replace the two previous care-card examples with one Violet example, covering trade identity, normal versus show-quality care, quantitative fertilizer alternatives, measurable goals and rollback. Keep the v1.1.0 skill and manual acceptance cases unchanged.
+
 ## 1.1.0 — 2026-12-07
 
 - Refine Chinese-name priority, typo correction, provisional trade/locality labels and taxonomic uncertainty.

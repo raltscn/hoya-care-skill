@@ -13,8 +13,7 @@ git clone https://github.com/raltscn/hoya-care-skill.git
 将 `skills/hoya-care/` 整个目录（含 references、assets 和 LICENSE）安装到支持 [Agent Skills](https://agentskills.io/specification) 的客户端所指定的技能目录。也可让能够读取本地文件的 Agent 阅读 SKILL.md 并按需加载附属文件。各客户端安装路径不同，请以其当前文档为准。
 
 示例请求：
-- 淡味西瓜皮：生成完整养护卡片。
-- 高斑雀斑球兰的新叶银斑减少，如何排查并保斑？
+- 紫罗兰球兰：生成完整养护图鉴，重点关注紫红发色、腹肌纹理、矮桩及银斑保持。
 - 为某球兰生成标签，并给出花多多与好康多的单用、联合施肥方案。
 - 我的盆内有 300 mL 基质，原水为 RO 水，目标短节间和厚叶；调整养护卡。
 
@@ -38,7 +37,7 @@ git clone https://github.com/raltscn/hoya-care-skill.git
 
 ## 示例与贡献
 
-[淡味西瓜皮（暂定映射）](examples/hoya-callistophylla.md) · [高斑雀斑（未确认克隆）](examples/hoya-freckles-splash.md) · [验收用例](tests/acceptance.md)
+[紫罗兰球兰（Violet，身份待确认）](examples/hoya-lacunosa-violet.md) · [验收用例](tests/acceptance.md)
 
 欢迎通过 Issue/PR 补充可复核的品种证据、肥料原包装、对照栽培记录。请说明条件、样本、时间、来源；不要上传无授权图片或个人信息。
 
