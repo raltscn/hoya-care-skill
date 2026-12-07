@@ -26,3 +26,6 @@
 - 回退：持续黄化、坏死、焦斑、失水、畸形、新芽受损、根腐或不正常停长时，恢复上一健康参数，查根、温度、盐分、光害及病虫；暂停强化控养。只追求健康与观赏性兼顾。
 
 没有直接品种对照实验时，上述方法和数值都须标为 D 级试养建议；从原种或近缘种外推时明确范围。不得将聊天历史中的数值、图像或未验证商品名升级为实测品种数据库。
+
+## v1.2 专项执行索引
+按需读取 [腹肌纹理](leaf-texture.md)、[圆叶厚叶](leaf-morphology.md)、[矮桩](compact-growth.md)、[发色](coloration.md)、[银斑](silver-splash.md)、[锦化](variegation.md)。各模块给的是有条件的D级示范起点，不覆盖物种专属证据或实际健康基线。多目标须经 [冲突处理](multi-goal.md)，以 [阶段](growth-stages.md) 为门槛，配对 [VPD](vpd-management.md)，记录 [实验](../assets/experiment-log.md)。

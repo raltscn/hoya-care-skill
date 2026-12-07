@@ -15,3 +15,9 @@ Contributions with traceable references and controlled cultivation observations 
 ## v1.1.0
 
 Default to a structured text care atlas with a two-line label, traceable real plant and flower photographs (omit if unavailable), textual provenance, normal vs show-quality cultivation, goal-specific settings, staged adjustments and a quick reference. Never use habitat stock imagery, AI plant imagery or look-alike species as evidence. A verified species-level flower image may be clearly labeled as a reference, not a cultivar photo. Correct obvious Chinese name typos; preserve established trade names in the absence of a formal name, and label suggested translations. Optional social-post copy is available on request. Existing Peters and Nutricote dosing guidance remains intact.
+
+## v1.2.0
+
+Adds day/night air and leaf VPD, six trait modules, multi-goal conflict resolution, stage-based care, experiment logs, standard-library calculators and CI validation/package builds. See [installation](docs/install.md) and [source audit](docs/source-audit-v1.2.md). Build with `python scripts/build_packages.py`; test with `python -m unittest discover -s tests -v`. Standard ZIP contains the skill folder; Doubao ZIP has SKILL.md at root; single Markdown is a no-script fallback. Client runtime remains unverified.
+
+Downloads: [Doubao ZIP](dist/hoya-care-doubao-v1.2.0.zip) · [Standard ZIP](dist/hoya-care-standard-v1.2.0.zip) · [Single Markdown](dist/hoya-care-single-v1.2.0.md) · [SHA256](dist/SHA256SUMS).

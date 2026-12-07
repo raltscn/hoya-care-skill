@@ -4,7 +4,7 @@ description: Generate evidence-aware Hoya identification, two-line plant labels,
 license: MIT
 metadata:
   author: raltscn
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 # Hoya Care
 
@@ -13,12 +13,12 @@ metadata:
 ## 工作流
 1. 读取 [分类与命名](references/taxonomy.md)、[证据规范](references/research-standards.md)。核对学名、中文商品名、园艺名、来源与生态。对每个品种主动核查当前接受学名与国内外流通名；优先正式中文名，其次国内商品名，纠正明显错字，缺少统一译名时注明建议译名。必要时联网搜索；没有网络时明确未核实。存在歧义时给暂定映射/候选与所需鉴定证据，绝不捏造。
 2. 按 [标签模板](assets/plant-label-template.md) 生成 5 cm 两行手写极简标签。无可靠种级身份时不得强行定种。
-3. 读取 [基础养护](references/basic-care.md)、[光照](references/lighting.md)、[温湿度](references/temperature-humidity.md)、[基质与浇水](references/substrate-watering.md)。按实际品种生态、植株阶段、栽培方式制定普通与精品两组参数。
-4. 读取 [精品控养](references/precision-cultivation.md)，逐项判断腹肌纹理/叶脉、厚度与圆润、发色、短节间、锦化、银斑是否适用。无遗传基础的性状标不适用，不能硬造。
+3. 读取 [基础养护](references/basic-care.md)、[光照](references/lighting.md)、[温湿度](references/temperature-humidity.md)、[基质与浇水](references/substrate-watering.md)。按实际品种生态、植株阶段、栽培方式制定普通与精品两组参数。读取 [生长阶段](references/growth-stages.md) 与 [VPD管理](references/vpd-management.md)，给日夜温湿度配对及空气/叶VPD；叶温未知则注明。
+4. 读取 [精品控养](references/precision-cultivation.md)，逐项判断腹肌纹理/叶脉、厚度与圆润、发色、短节间、锦化、银斑是否适用。无遗传基础的性状标不适用，不能硬造。按需读取六类专项模块及 [多目标](references/multi-goal.md)，最终给一套可执行参数而非叠加各目标。
 5. 读取 [花多多](references/peters-fertilizer.md)、[好康多](references/nutricote-fertilizer.md)。核实厂家现行配方与地区规格；给单用液肥、单用控释肥、联合减量三种可选方案。禁止默认叠加全剂量。
 6. 有异常时读取 [诊断](references/troubleshooting.md)，优先区分根系、病虫、环境变化、发育阶段、性状不稳定。一次改变一个变量。
 7. 使用 [养护卡模板](assets/care-card-template.md)。仅在可靠身份图可得且平台支持时展示真实植株、叶片细节、花图；不展示原生环境图、AI 植物图或模拟叶片插图，不以其他球兰替代。若仅有明确归属的原种花图，可单独注明“原种开花参考，非该克隆”；其他近缘种不替代。图片不足可省略，注明原因。参照 [图鉴展示规范](references/presentation.md)。
-8. 输出前逐项验收：冬季最低安全建议温度、推荐及最低相对湿度、光照 PPFD/Lux/DLI/时长、通风、浇水、基质、施肥、观赏目标（分目标光温湿度、水肥、观察与回退）、禁忌、起始参数、资料可信度齐全；明确假设、阶段、单位、资料日期与不确定性。
+8. 输出前逐项验收：冬季最低安全建议温度、推荐及最低相对湿度、光照 PPFD/Lux/DLI/时长、日夜VPD、通风、浇水、基质、施肥、观赏目标（分目标光温湿度、水肥、观察与回退）、禁忌、起始参数、资料可信度齐全；明确假设、阶段、单位、资料日期与不确定性。
 
 ## 核心约束
 - 不把通用品种经验、物种原生地气候、肥料广告或理论机制冒充品种对照试验；每个具体建议标明依据。可给保守试养范围，但不得宣称是实测极限或最优值。
@@ -30,3 +30,8 @@ metadata:
 - 多品种各自完整考证、标签和基础/精品参数；可共享通用方法和肥料计算，但各自明确适用性及差异，不用一个未经验证的方案冒充所有品种的最优值。
 - 每个适用的精品目标提供日/夜温、RH、叶面 PPFD/近似 lux、时长/DLI、供水、肥料具体量和频率（或引用同卡已明确的方案），以及起始值、逐级调整、成熟新叶验收和停止条件；不适用标 N/A。
 - 对用户纠正的错误身份，撤回错误标签与受影响图片、养护数据，重新核查，不把旧结论当证据。
+
+## v1.2 计算、实验与兼容
+- 专项模块：[腹肌纹理](references/leaf-texture.md)、[圆叶厚叶](references/leaf-morphology.md)、[矮桩](references/compact-growth.md)、[发色](references/coloration.md)、[银斑](references/silver-splash.md)、[锦化](references/variegation.md)。仅加载适用目标；健康硬约束优先，无法兼顾则分阶段。
+- 使用 [计算说明](references/calculators.md) 与 [计算脚本](scripts/hoya_calc.py)；无脚本权限时按公式计算并声明，不假装调用。计算值不是栽培最佳值。叶温未知不得冒充叶VPD实测。
+- 需长期记录时提供 [实验模板](assets/experiment-log.md) 或 [CSV](assets/experiment-log.csv)，不默认持续跟踪或存储。以正常成熟新叶验收，不能按日历强行升光。

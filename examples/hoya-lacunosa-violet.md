@@ -1,6 +1,6 @@
 # 紫罗兰球兰 · 收藏养护图鉴示例
 
-HOYA COLLECTION · 银叶与紫红发色型（园艺流通描述）
+HOYA COLLECTION · 候选银叶/紫红发色目标（有待实株验证）
 
 ## 01 / 5 cm 手写标签
 
@@ -19,7 +19,7 @@ HOYA COLLECTION · 银叶与紫红发色型（园艺流通描述）
 | 原种原生分布 | 缅甸南部至马来群岛西部及中部；Kew 列缅甸、泰国、马来半岛、婆罗洲、爪哇、苏门答腊、菲律宾 [A1] |
 | Violet 育成地/采集地 | 未核实；印尼商家栽培出售不证明育成或野采地点 |
 | 原种生态 | 湿热带攀缘附生或石生 [A1] |
-| 观赏潜力 | 银色斑纹与紫色调见园艺商家记录 [C1]；具体克隆表现、遗传稳定性仍待确认 |
+| 观赏潜力 | C1/C2 支持流通名；紫红与银斑潜力须以实株成熟叶核验，遗传稳定性未知 |
 | 原种花 | 乳白色绒毛状花序 [B1]；Violet 专属花色未经确认 |
 
 图片：可访问 [Violet 植株商家页面 C1](https://www.scindapsusborneo.com/products/hoya-lacunossa-violet) 或 [C2](https://thebeehoya.shop/products/hoya-lacunosa-violet) 查看流通植株；[NC State 原种花朵参考 B1](https://plants.ces.ncsu.edu/plants/hoya-lacunosa/) 含原种花图，非 Violet 专属花图。此公开示例仅链接来源，不复制第三方图片；正式输出前逐图核验身份与权限。无可靠 Violet 花图则省略，不使用近缘种或 AI 图。
@@ -41,6 +41,8 @@ HOYA COLLECTION · 银叶与紫红发色型（园艺流通描述）
 | 白灯近似照度 | 7,800–10,400 lux | 11,700 lux |
 | 每日补光 | 13 h | 13 h |
 | DLI | 5.62–7.49 mol/m²/day | 8.42 mol/m²/day |
+| 日/夜空气 VPD | 配对22℃/70%=0.79、19℃/70%=0.66；其余按实测计算 | 25℃/65–70%=0.95–1.11；20℃/65–70%=0.70–0.82 kPa |
+| 叶 VPD | 未测叶温，不提供实测值 | 同左 |
 | 通风 | 柔和空气循环 | 同左 |
 | 浇水 | 基质大部分干燥后浇透 | 新叶期避免严重水分波动 |
 | 肥水 | 见第05节 | 见第05节 |
@@ -69,7 +71,7 @@ A 方案配2 L水称0.50 g肥。B/C 不按标称释放期自动追加；高温�
 
 ## 06 / 精品状态养成（D）
 
-优先发色、银叶与紧凑株型；腹肌纹理和圆叶取决于具体母本。各行是从共同基线逐步探索的备选目标，不是叠加指令。13小时白灯；下表 PPFD、lux、DLI 互相对应。水肥均采用第04–05节 A 方案，不同时改变多个环境变量。
+若实株有银斑及紫红潜力，可探索发色、保斑和紧凑株型；腹肌纹理和圆叶取决于具体母本。无相应遗传性状则不适用。各行是从共同基线逐步探索的备选目标，不是叠加指令。13小时白灯；下表 PPFD、lux、DLI 互相对应。水肥均采用第04–05节 A 方案，不同时改变多个环境变量。
 
 | 目标 | 日/夜温 ℃ | RH | PPFD | 约 lux | DLI | 观察指标 |
 |---|---|---|---|---|---|---|
@@ -85,6 +87,9 @@ A 方案配2 L水称0.50 g肥。B/C 不按标称释放期自动追加；高温�
 - 矮桩：适度盘藤、健康成株摘心、避免氮过量；自然寻支撑裸藤不等于徒长，保留健康花梗。可尝试较自身基线缩短15–20%，同时保持正常展叶（个人目标，非物种标准）。
 - 保斑：银斑不同于缺绿型锦化；不保证增光、低氮、高钾或剪枝必然保斑。记录固定光源下已硬化叶片。
 
+## 06a / 多目标联动（v1.2）
+若主目标为银斑保持、次目标为发色与矮桩，160–180 PPFD 与210–240、200–220无共同交集。先用180 PPFD、13h、25/20℃、RH65–70%、方案A，空气VPD日0.95–1.11、夜0.70–0.82 kPa；叶温未知。若当前光照明显较低则渐进达到，不直接跳升。暂缓高光发色/矮桩试验；待成熟新叶证明健康、保斑并接受权衡才另试。参见[多目标](../skills/hoya-care/references/multi-goal.md)与[实验模板](../skills/hoya-care/assets/experiment-log.md)。所有区间是D级目标，不代表硬性生理范围。
+
 ## 07 / 阶段与回退
 
 1. 稳定：先确认根系、无病虫及正常生长，普通光照下记录成熟叶、节间与银斑。
@@ -95,18 +100,18 @@ A 方案配2 L水称0.50 g肥。B/C 不按标称释放期自动追加；高温�
 
 ## 08 / 养护速查（一个明确的精品起点）
 
-日温25℃｜夜温20℃｜RH 65–70%｜180 PPFD（白光约11,700 lux）｜13 h｜DLI 8.42｜方案A 4000倍、32.5 ppm N，10–14天按浇水事件。
+日温25℃｜夜温20℃｜RH 65–70%｜180 PPFD（白光约11,700 lux）｜13 h｜DLI 8.42｜日/夜空气VPD 0.95–1.11/0.70–0.82 kPa（叶温未测）｜方案A 4000倍、32.5 ppm N，10–14天按浇水事件。
 
 冬季最低建议15℃；已服盆成株最低建议 RH 50%。先稳定根系再进行精品控养。
 
 ## 09 / 来源与证据
 
-查阅日期：2026-12-07。各来源只支持相应主张：
+复核日期：2026-12-07（Flora of China 仅索引可读，详见[复核记录](../docs/source-audit-v1.2.md)）。各来源只支持相应主张：
 
 - [A1 Kew POWO — Hoya lacunosa](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:98519-1)：接受学名、原种分布与湿热带生态。
 - [A2 Flora of China — Hoya lacunosa](https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200018639)：原种中文名及形态。
 - [B1 NC State Extension — Hoya lacunosa](https://plants.ces.ncsu.edu/plants/hoya-lacunosa/)：原种栽培原则、花朵参考及光害/根腐风险。
-- [C1 Scindapsus Borneo — Violet](https://www.scindapsusborneo.com/products/hoya-lacunossa-violet)：商家描述银色叶纹、紫色调；非控制实验。
+- [C1 Scindapsus Borneo — Violet](https://www.scindapsusborneo.com/products/hoya-lacunossa-violet)：商家描述商品标题和样本图链接；正文未充分支持银色叶纹或紫色调，不作因果证据。
 - [C2 The Bee Hoya — Violet](https://thebeehoya.shop/products/hoya-lacunosa-violet)：贸易名称及印尼栽培来源，不证明育成地。
 - [C3 Hoya Research Library — H. lacunosa](https://hoyalibrary.org/hoyas/hoya-lacunosa/)：Violet 条目标记为身份未解决，记录流通名而非认定正式品种。
 - 肥料配方及用量计算参见仓库两份肥料参考；实际规格需再次核实。

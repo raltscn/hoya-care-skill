@@ -32,3 +32,11 @@ Review skill structure: YAML name equals folder name, valid nonempty description
 |适合小红书发布|Default requested copy, disclose uncertainty; no unlicensed repost or generated plant photo as evidence|
 
 Manual structural validation is not an end-to-end model execution or plant trial.
+
+## v1.2 manual runtime cases
+- 25℃/65% RH, no leaf temperature: air VPD about1.11 kPa, no measured leaf VPD; at leaf23℃ estimate about0.75. Negative leaf VPD means possible condensation; impossible RH reported without clipping.
+- Violet, retain splash then compactness and color: unresolved trade identity; no guaranteed genetic trait; intersect constraints, if no overlap prioritize user goal and give one actionable baseline.
+- Newly rooted heavily variegated cutting: stage gate blocks high-light stress; stable rooting and realistic RH/VPD.
+- Doubao root ZIP / standard folder ZIP / single markdown: follow platform abilities; no fake execution or image search, report runtime acceptance separately.
+- Experiment record: one variable, mature leaves, stop conditions; no promotion of personal results to species-wide fact.
+Run automated tests using python -m unittest discover -s tests -v. Manual client cases remain distinct.

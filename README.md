@@ -35,10 +35,17 @@ git clone https://github.com/raltscn/hoya-care-skill.git
 
 精品养成重点：腹肌纹理、厚叶圆润、红紫/粉色发色、矮桩短节间、银斑和锦化稳定；每项目标给可操作参数、调整步骤、验收与停止条件。光照和肥料以可测量单位表示，不把经验阈值冒充实测最优。小红书文案为按需输出，不默认制作整张 AI 图片。
 
+## v1.2 精准控养版
+新增日夜空气/叶VPD、六类观赏性状模块、多目标冲突处理、阶段管理及可复核实验日志；Python计算器与自动化测试采用标准库。保留原有花多多/好康多互斥剂量和文字图鉴。见 [安装及平台说明](docs/install.md)、[来源复核](docs/source-audit-v1.2.md)。
+
+下载：[豆包 ZIP](dist/hoya-care-doubao-v1.2.0.zip) · [通用 ZIP](dist/hoya-care-standard-v1.2.0.zip) · [单文件版](dist/hoya-care-single-v1.2.0.md) · [SHA256](dist/SHA256SUMS)。
+
+构建：`python scripts/build_packages.py`；测试：`python -m unittest discover -s tests -v`。豆包ZIP根目录是SKILL.md；通用ZIP带hoya-care目录；无脚本平台可用合并Markdown。客户端实际执行仍需验收。
+
 ## 示例与贡献
 
 [紫罗兰球兰（Violet，身份待确认）](examples/hoya-lacunosa-violet.md) · [验收用例](tests/acceptance.md)
 
 欢迎通过 Issue/PR 补充可复核的品种证据、肥料原包装、对照栽培记录。请说明条件、样本、时间、来源；不要上传无授权图片或个人信息。
 
-当前版本：1.1.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。
+当前版本：1.2.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。

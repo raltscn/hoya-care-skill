@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — documentation
+## 1.2.0 — 2026-12-07
+
+- Add paired day/night air and leaf VPD, six trait-specific modules, multi-goal constraints and stage-specific care.
+- Add experiment log, standard-library calculators, validation tests, reproducible standard/Doubao ZIP and single Markdown packaging, CI artifact build.
+- Audit Violet sources, downgrade unsupported coloration and identity claims; retain only Violet example and existing fertilizer rules.
+- Documentation changes carried forward
 
 - Replace the two previous care-card examples with one Violet example, covering trade identity, normal versus show-quality care, quantitative fertilizer alternatives, measurable goals and rollback. Keep the v1.1.0 skill and manual acceptance cases unchanged.
 
