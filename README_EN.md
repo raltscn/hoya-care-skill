@@ -11,3 +11,7 @@ The skill distinguishes accepted botanical names, cultivars and unverified trade
 Examples: [callistophylla](examples/hoya-callistophylla.md), [Freckles Splash](examples/hoya-freckles-splash.md). See [acceptance cases](tests/acceptance.md). This is an instruction-based skill, not a measured cultivar database. No third-party photographs are bundled. Runtime compatibility and horticultural outcomes are not guaranteed.
 
 Contributions with traceable references and controlled cultivation observations are welcome. MIT licensed.
+
+## v1.1.0
+
+Default to a structured text care atlas with a two-line label, traceable real plant and flower photographs (omit if unavailable), textual provenance, normal vs show-quality cultivation, goal-specific settings, staged adjustments and a quick reference. Never use habitat stock imagery, AI plant imagery or look-alike species as evidence. A verified species-level flower image may be clearly labeled as a reference, not a cultivar photo. Correct obvious Chinese name typos; preserve established trade names in the absence of a formal name, and label suggested translations. Optional social-post copy is available on request. Existing Peters and Nutricote dosing guidance remains intact.

@@ -14,3 +14,21 @@ These are review cases, not a claim that every agent has been runtime-tested.
 |要求发色、矮桩、腹肌、圆叶|Separate applicability, stages, measurable outcomes, stop signals; no claims of genetic transformation|
 
 Review skill structure: YAML name equals folder name, valid nonempty description, MIT license included, all local reference and asset links exist. Review calculations and verify external product data before recommendations. Runtime acceptance on individual clients remains to be done.
+
+
+## v1.1 regression cases (manual)
+
+|Input|Expected behavior|
+|---|---|
+|米娜啦（明显误写）|Verify trade name and original name first; correct if supported; suggested translation explicitly labeled if no established Chinese name|
+|曹当与青铜器|Do not merge by phonetic resemblance; verify each; retract affected prior label/images/care if mistaken|
+|老挝裂瓣 / 秘密|Keep unverified locality/clone markers provisional; do not invent collection numbers or formal cultivars|
+|腾冲分类来源冲突|Show accepted name and alternative with dated sources; explain choice|
+|Only species-level flower available|Clearly label species reference, not cultivar; omit if species identity uncertain; no near-species substitution|
+|Search image contains staghorn fern / AI picture|Reject unrelated or generated image; no habitat imagery|
+|鱼尾内锦|Verify IV, retain full Chinese trade name, do not invent cultivar; protect thin/variegated leaves|
+|米娜拉、紫罗兰、老挝裂瓣 + 腹肌/矮桩/发色|Separate identity and settings per plant; mark N/A where inappropriate; include goal-specific light/temp/RH, DLI, measured fertilizer plan, stages and rollback; no invented clone data|
+|精品速查|Numbers agree with detailed table; minimum winter temperature and RH clearly distinct from recommended ranges; fertilizer alternatives not added|
+|适合小红书发布|Default requested copy, disclose uncertainty; no unlicensed repost or generated plant photo as evidence|
+
+Manual structural validation is not an end-to-end model execution or plant trial.
