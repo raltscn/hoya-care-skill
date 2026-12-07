@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hoya care trial profile v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "species_id",
+    "status",
+    "updated_on",
+    "trait",
+    "ordinary",
+    "premium",
+    "root_zone",
+    "fertilizer",
+    "goal_plan",
+    "stages",
+    "basis",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "species_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "status": {
+      "const": "trial_profile"
+    },
+    "updated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "trait": {
+      "type": "object",
+      "required": [
+        "text",
+        "evidence_grade",
+        "status",
+        "source_ids",
+        "goal_assessment"
+      ],
+      "properties": {
+        "evidence_grade": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "status": {
+          "enum": [
+            "documented_morphology",
+            "secondary_report",
+            "unverified_research_target"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ordinary": {
+      "$ref": "#/$defs/environment"
+    },
+    "premium": {
+      "$ref": "#/$defs/environment"
+    },
+    "root_zone": {
+      "type": "object",
+      "required": [
+        "substrate_volume_pct",
+        "particle_mm",
+        "watering",
+        "airflow",
+        "ec_guidance"
+      ]
+    },
+    "fertilizer": {
+      "type": "object",
+      "required": [
+        "grade",
+        "ordinary_liquid",
+        "premium_liquid",
+        "controlled_release",
+        "combined_liquid",
+        "combined_start"
+      ],
+      "properties": {
+        "grade": {
+          "const": "D"
+        }
+      }
+    },
+    "goal_plan": {
+      "type": "object",
+      "required": [
+        "primary",
+        "label",
+        "action",
+        "measure",
+        "observe",
+        "rollback"
+      ]
+    },
+    "stages": {
+      "type": "object"
+    },
+    "basis": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "publisher",
+          "grade",
+          "checked_on",
+          "scope"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "environment": {
+      "type": "object",
+      "required": [
+        "grade",
+        "status",
+        "ppfd_umol_m2_s",
+        "hours",
+        "dli_mol_m2_day",
+        "white_led_lux_approx",
+        "day_c",
+        "night_c",
+        "day_rh_pct",
+        "night_rh_pct",
+        "day_air_vpd_kpa",
+        "night_air_vpd_kpa",
+        "leaf_vpd_kpa",
+        "winter_min_recommended_c",
+        "rh_min_recommended_pct"
+      ],
+      "properties": {
+        "grade": {
+          "const": "D"
+        },
+        "status": {
+          "const": "trial_start"
+        },
+        "ppfd_umol_m2_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hours": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 24
+        },
+        "day_rh_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "night_rh_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "leaf_vpd_kpa": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}

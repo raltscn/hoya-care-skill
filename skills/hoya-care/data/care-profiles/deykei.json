@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "species_id": "deykei",
+  "status": "trial_profile",
+  "updated_on": "2026-12-07",
+  "identity_scope": "species hypothesis only; never confirms clone or trade name",
+  "trait": {
+    "text": "待核实叶基形状、脉纹与叶质",
+    "evidence_grade": "D",
+    "status": "unverified_research_target",
+    "source_ids": [],
+    "clone_specific_unknown": [
+      "银斑覆盖率",
+      "锦化类型/稳定性",
+      "红紫色发色潜力",
+      "成熟叶厚度与节间实测"
+    ],
+    "goal_assessment": {
+      "veins": "priority",
+      "round_thick": "conditional",
+      "compact": "conditional",
+      "color": "conditional",
+      "splash": "conditional",
+      "variegation": "conditional_only_if_verified",
+      "natural_shape": "conditional"
+    }
+  },
+  "ordinary": {
+    "ppfd_umol_m2_s": 120,
+    "white_led_lux_approx": 7800,
+    "hours": 12,
+    "dli_mol_m2_day": 5.18,
+    "day_c": 25,
+    "night_c": 21,
+    "day_rh_pct": 70,
+    "night_rh_pct": 70,
+    "day_air_vpd_kpa": 0.95,
+    "night_air_vpd_kpa": 0.75,
+    "leaf_vpd_kpa": null,
+    "winter_min_recommended_c": 18,
+    "rh_min_recommended_pct": 55,
+    "grade": "D",
+    "status": "trial_start",
+    "notes": "先适应普通光照；所列为中心点，昼夜温湿度随长势微调。"
+  },
+  "premium": {
+    "ppfd_umol_m2_s": 150,
+    "white_led_lux_approx": 9750,
+    "hours": 12,
+    "dli_mol_m2_day": 6.48,
+    "day_c": 25,
+    "night_c": 21,
+    "day_rh_pct": 70,
+    "night_rh_pct": 70,
+    "day_air_vpd_kpa": 0.95,
+    "night_air_vpd_kpa": 0.75,
+    "leaf_vpd_kpa": null,
+    "winter_min_recommended_c": 18,
+    "rh_min_recommended_pct": 55,
+    "grade": "D",
+    "status": "trial_start",
+    "notes": "达到前需渐进；若健康或性状冲突则回到普通基线。"
+  },
+  "root_zone": {
+    "substrate_volume_pct": {
+      "松树皮": 30,
+      "浮石": 20,
+      "洗净椰壳": 25,
+      "泥炭或已缓冲椰糠": 15,
+      "珍珠岩": 10
+    },
+    "particle_mm": [
+      3,
+      6
+    ],
+    "ph_trial": [
+      5.8,
+      6.5
+    ],
+    "watering": "基质大部分失去湿润感但细根尚未干透时浇透，勿积水。",
+    "airflow": "持续柔和空气交换；避免叶面长时间凝露或直吹。",
+    "ec_guidance": "测原水及最终肥水EC，跟踪同方法根区趋势；无原水数据不设物种EC最优值。",
+    "pot": "略大于根团；不得通过过度限根控小。"
+  },
+  "fertilizer": {
+    "grade": "D",
+    "assumptions": "健康已服盆、活跃生长期、软水/RO（实际核对水质和包装）；三种施肥路线互斥。",
+    "ordinary_liquid": {
+      "product": "花多多 Peters Excel 钙镁紧凑型",
+      "npk_oxide": [
+        13,
+        5,
+        20
+      ],
+      "dilution": 4000,
+      "g_per_l": 0.25,
+      "nitrogen_ppm": 32.5,
+      "interval_days": [
+        10,
+        14
+      ],
+      "source_id": "icl"
+    },
+    "premium_liquid": {
+      "product": "花多多 Peters Excel 钙镁紧凑型",
+      "npk_oxide": [
+        13,
+        5,
+        20
+      ],
+      "dilution": 5000,
+      "g_per_l": 0.2,
+      "nitrogen_ppm": 26,
+      "interval_days": [
+        10,
+        14
+      ],
+      "source_id": "icl"
+    },
+    "alternative_hard_water": {
+      "product": "花多多高钾型",
+      "npk_oxide": [
+        15,
+        10,
+        30
+      ],
+      "dilution": 6000,
+      "source_id": "pot",
+      "notes": "仅在水质和基质可保障钙镁时考虑；按同等或更低氮量换算，非与主肥混施。",
+      "g_per_l": 0.167,
+      "nitrogen_ppm": 25,
+      "interval_days": [
+        10,
+        14
+      ]
+    },
+    "controlled_release": {
+      "product": "好康多 Nutricote 13-11-11-2+ME",
+      "npk_oxide": [
+        13,
+        11,
+        11
+      ],
+      "duration_days_candidate": 180,
+      "duration_status": "check_actual_regional_label",
+      "single_g_per_l_substrate": [
+        1,
+        1.5
+      ],
+      "combined_g_per_l_substrate": [
+        0.5,
+        0.8
+      ],
+      "source_id": "nut",
+      "notes": "目录确认配方，180天组合未核实到具体在售包装。高温注意释放；不可按日期自动追加。板植不套用g/L剂量。",
+      "example_300ml_single_g": [
+        0.3,
+        0.45
+      ],
+      "example_300ml_combined_g": [
+        0.15,
+        0.24
+      ]
+    },
+    "combined_liquid": {
+      "product": "花多多 Peters Excel 钙镁紧凑型",
+      "npk_oxide": [
+        13,
+        5,
+        20
+      ],
+      "dilution": 6000,
+      "g_per_l": 0.167,
+      "nitrogen_ppm": 21.7,
+      "interval_days": [
+        21,
+        28
+      ],
+      "source_id": "icl"
+    },
+    "combined_start": "基础肥后观察4–6周，确需才补液肥；未服盆/停长/病株暂停，不在非浇水日强行补肥。"
+  },
+  "goal_plan": {
+    "primary": "veins",
+    "label": "腹肌纹理/叶脉",
+    "action": "温和光照观察叶形，未核实性状不强求",
+    "measure": "固定光源比较脉肉对比、成熟叶凹凸，正常展叶优先",
+    "baseline": "premium",
+    "step_ppfd_pct": 10,
+    "observe": "每次只变一个变量；至少连续2–3对成熟新叶及3–5个成熟节间（不适用于天然非成对/特殊叶型时改用同龄叶组）。",
+    "rollback": "焦斑、漂白、异常黄化、持续萎蔫、停长、根病或新芽损伤，恢复最近健康条件；先查根、热、盐与病虫。",
+    "conditional_goals": "其他性状先核实遗传与实株；保斑/重锦与发色冲突优先健康和保性状；不把目标区间简单相加。"
+  },
+  "stages": {
+    "cutting": "先保根、低于普通光照约20–30%逐步适应，湿度可比中心高5个百分点并通风；不施控释肥，未发根不常规施液肥。",
+    "expanding": "保持稳定水分与普通/已适应光照，避免突然控水、提光或肥料切换。",
+    "hardening": "待叶片硬化后复测形态与颜色。",
+    "stable": "单变量试养并记录；健康前提下尝试精品起点。",
+    "winter_or_stalled": "最低建议温度是安全养护参考而非极限；不主动降温至下限；低温停长减水停液肥。夏季以叶温、通风和根区状态为先。"
+  },
+  "basis": "D级保守设计：基于现有物种生态缓存、实际或候选叶型、通用属级养护建议以及风险分层；没有找到证明这些精确数值为该物种最佳值的直接对照试验。未知性状不作事实。温度、RH下限不是实测生理耐受极限。",
+  "sources": [
+    {
+      "id": "iowa",
+      "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-hoyas",
+      "publisher": "Iowa State University Extension",
+      "grade": "B",
+      "checked_on": "2026-12-07",
+      "scope": "属级透气基质和轻量施肥"
+    },
+    {
+      "id": "rhs",
+      "url": "https://www.rhs.org.uk/plants/hoya/how-to-grow",
+      "publisher": "RHS",
+      "grade": "B",
+      "checked_on": "2026-12-07",
+      "scope": "属级光照与浇水"
+    },
+    {
+      "id": "icl",
+      "url": "https://icl-growingsolutions.com/zh-cn/ornamental-horticulture/products/peters-excel-acidifier-calmag-finisher/",
+      "publisher": "ICL",
+      "grade": "B",
+      "checked_on": "2026-12-07",
+      "scope": "厂家配方，不支持品种剂量"
+    },
+    {
+      "id": "pot",
+      "url": "https://icl-growingsolutions.com/zh-cn/ornamental-horticulture/products/peters-professional-pot-plant-special/",
+      "publisher": "ICL",
+      "grade": "B",
+      "checked_on": "2026-12-07",
+      "scope": "厂家配方，不支持品种剂量"
+    },
+    {
+      "id": "nut",
+      "url": "https://www.jcam-agri.co.jp/en/product_introduction/nutricote/",
+      "publisher": "JCAM Agri",
+      "grade": "B",
+      "checked_on": "2026-12-07",
+      "scope": "厂家目录配方，不支持实际在售周期或品种剂量"
+    }
+  ]
+}

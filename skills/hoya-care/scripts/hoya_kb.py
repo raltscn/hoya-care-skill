@@ -40,15 +40,39 @@ def lookup(query, data=DATA):
     return {"query": query, "status": "unknown" if not matches else "ambiguous" if len(matches)>1 else "matched",
             "matches": matches, "warning": "Cached source facts only. Recheck dates and do not infer specimen identity or optimum care."}
 
+def profile(query, data=DATA):
+    result = lookup(query, data)
+    ids = set()
+    for match in result["matches"]:
+        if match["kind"] == "species":
+            ids.add(match["record"]["id"])
+        else:
+            ids.update(r["id"] for r in match["candidates"])
+    profiles = []
+    for key in sorted(ids):
+        # IDs only from bundled species data, never interpolate arbitrary query.
+        if not key.isascii() or not key.replace("-", "").isalnum():
+            raise ValueError("invalid species id")
+        path = data / "care-profiles" / (key + ".json")
+        if path.is_file():
+            profiles.append(json.loads(path.read_text(encoding="utf-8")))
+    result["care_trial_profiles"] = profiles
+    result["warning"] += " D-grade trial settings; trade-name candidates are not identification."
+    return result
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
     find = sub.add_parser("lookup")
     find.add_argument("query")
+    care = sub.add_parser("profile")
+    care.add_argument("query")
     args = parser.parse_args()
     if args.command == "lookup":
         out = lookup(args.query)
+    elif args.command == "profile":
+        out = profile(args.query)
     else:
         species, aliases = load()
         out = {"species": [r["scientific_name"] for r in species.values()], "trade_names": aliases}

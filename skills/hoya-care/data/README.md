@@ -9,3 +9,6 @@ The six editorial groups prioritize leaf-vein/texture, broad/round/thick leaves,
 Sources: IPNI and World Checklist of Vascular Plants 2026 via POWO, Royal Botanic Gardens, Kew; Kew Names and Taxonomic Backbone and Kew Backbone Distributions are CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Per-record attribution and links supplied; Chinese summaries are adaptations. The repository's MIT license covers original code/documentation and does not override third-party data/image rights. No photos bundled.
 
 Use the existing read-only lookup, refresh accepted names and ranges when generating cards, explicitly distinguish known from missing. Do not mistake broad native biome for optimal indoor conditions. Private SQLite records remain separate. The three historical trade-name records are preserved. Synonyms do not count toward species totals; Hoya villosa is mapped to globulosa in the taxonomic claim, not an additional species. Hoya macrophylla Wight is not Hoya macrophylla Blume; ambiguous authorless trade names must not be automatically resolved.
+
+## Care Profile 开发补充
+[50种独立试养档案](care-profiles/index.md) 已添加。原分类记录的 care_profiles 字段仍为空（保留给审核后的数据）；独立目录不意味着实测最优值。形态证据按来源分级，无法支持的留为待核实；精确养护均为D级。通过 `python scripts/hoya_kb.py profile "Hoya obovata"` 获取。
