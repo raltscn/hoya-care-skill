@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "editorial_research_queue",
+  "evidence_grade": "D",
+  "warning": "Groups are editorial search priorities, not validated species-wide traits or cultivation promises. Every trait requires independent source and specimen verification. No specific cultivar inferred.",
+  "groups": [
+    {
+      "id": "veins",
+      "label": "叶脉与纹理",
+      "species_ids": [
+        "callistophylla",
+        "finlaysonii",
+        "elliptica",
+        "meredithii",
+        "clemensiorum",
+        "vitellinoides",
+        "latifolia",
+        "crassipetiolata",
+        "fitchii",
+        "deykei",
+        "polyneura",
+        "globulosa"
+      ]
+    },
+    {
+      "id": "thick_round",
+      "label": "宽叶、圆叶与厚叶",
+      "species_ids": [
+        "obovata",
+        "kerrii",
+        "pachyclada",
+        "australis",
+        "carnosa",
+        "glabra",
+        "fungii",
+        "incrassata",
+        "meliflua",
+        "loyceandrewsiana"
+      ]
+    },
+    {
+      "id": "small_compact",
+      "label": "小叶与紧凑株型",
+      "species_ids": [
+        "lacunosa",
+        "krohniana",
+        "curtisii",
+        "serpens",
+        "heuschkeliana",
+        "burtoniae",
+        "rotundiflora",
+        "nummularioides",
+        "bilobata",
+        "brevialata"
+      ]
+    },
+    {
+      "id": "splash",
+      "label": "银斑、斑纹与叶面质感",
+      "species_ids": [
+        "caudata",
+        "pubicalyx",
+        "sigillatis",
+        "memoria",
+        "thomsonii",
+        "walliniana"
+      ]
+    },
+    {
+      "id": "color",
+      "label": "叶色与发色潜力",
+      "species_ids": [
+        "obscura",
+        "merrillii",
+        "nicholsoniae",
+        "sipitangensis",
+        "wayetii",
+        "kentiana"
+      ]
+    },
+    {
+      "id": "special",
+      "label": "特殊叶形与株型",
+      "species_ids": [
+        "undulata",
+        "imbricata",
+        "linearis",
+        "retusa",
+        "shepherdii",
+        "mitrata"
+      ]
+    }
+  ]
+}

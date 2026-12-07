@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from datetime import date
@@ -10,7 +11,7 @@ import hoya_kb as kb
 class KnowledgeBase(unittest.TestCase):
     def test_records(self):
         species, aliases = kb.load()
-        self.assertGreaterEqual(len(species), 4)
+        self.assertGreaterEqual(len(species), 50)
         for key, r in species.items():
             self.assertTrue((kb.DATA / "species" / (key + ".json")).exists())
             self.assertEqual(r["schema_version"], 1)
@@ -31,6 +32,24 @@ class KnowledgeBase(unittest.TestCase):
             self.assertTrue(r["required_evidence"])
             if r["status"] == "unresolved":
                 self.assertEqual(r["candidate_species_ids"], [])
+
+    def test_foliage_index(self):
+        species, _ = kb.load()
+        index = json.loads((kb.DATA / "foliage-index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["status"], "editorial_research_queue")
+        self.assertEqual(index["evidence_grade"], "D")
+        ids = [key for g in index["groups"] for key in g["species_ids"]]
+        self.assertEqual(len(ids), 50)
+        self.assertEqual(len(set(ids)), 50)
+        self.assertTrue(set(ids).issubset(species))
+        for key in ids:
+            r = species[key]
+            fields = {c["field"] for c in r["claims"]}
+            self.assertTrue({"native_range", "biome"}.issubset(fields))
+            self.assertEqual(r["taxonomic_status"], "accepted")
+            self.assertEqual(r["care_profiles"], [])
+        self.assertNotIn("villosa", species)
+        self.assertTrue(any(c["field"] == "synonym" and "Hoya villosa" in c["value"] for c in species["globulosa"]["claims"]))
 
     def test_lookup(self):
         self.assertEqual(kb.lookup(" Hoya  LACUNOSA ")["matches"][0]["record"]["id"], "lacunosa")

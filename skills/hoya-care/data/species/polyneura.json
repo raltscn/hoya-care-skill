@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "polyneura",
+  "scientific_name": "Hoya polyneura",
+  "author": "Hook.f.",
+  "taxonomic_status": "accepted",
+  "claims": [
+    {
+      "field": "native_range",
+      "value": "尼泊尔至中国云南西北部",
+      "source_id": "powo"
+    },
+    {
+      "field": "habit",
+      "value": "附生亚灌木",
+      "source_id": "powo"
+    },
+    {
+      "field": "biome",
+      "value": "亚热带",
+      "source_id": "powo"
+    }
+  ],
+  "sources": [
+    {
+      "id": "powo",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:98639-1",
+      "publisher": "Royal Botanic Gardens, Kew / POWO",
+      "checked_on": "2026-12-07",
+      "grade": "A",
+      "scope": "accepted name, authorship, native range, biome; habit and listed synonyms only when explicitly present",
+      "attribution": "IPNI and World Checklist of Vascular Plants 2026, Plants of the World Online, Royal Botanic Gardens, Kew. Kew Names and Taxonomic Backbone and Kew Backbone Distributions: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Selected factual fields translated/summarized in Chinese; see source page for original attribution. No images copied."
+    }
+  ],
+  "care_profiles": [],
+  "notes": "分类、原生分布、生态为物种级资料，不认证商品克隆。观叶筛选分组仅为待研究索引，不是经核实的叶片性状或控养结论；无品种专项证据不预填养护参数。"
+}

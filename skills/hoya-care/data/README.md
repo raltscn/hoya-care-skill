@@ -1,11 +1,11 @@
-# Public species knowledge base (MVP, development)
+# Public species knowledge base — 50 species
 
-四个经 POWO 页面复核的物种；三个未确认商品名。仅记录分类、原生分布、生长型和生态，暂不存储精确养护最优值。原始事实以来源为准，数据为少量中文事实概括，保留来源权利及归属，不打包原站内容或照片。MIT 适用于项目原创代码与文档，不改变第三方权利。
+2026-12-07: 50 unique accepted Hoya species, checked against individual POWO entries and the [genus accepted-species list](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60437256-2). Four seed records refreshed. Each JSON includes exact source, checked date, native range and biome; habit only when explicitly listed. 5 records omit habit because the source summary did not specify it. No guessed values. Chinese native ranges are paraphrases of the botanical source, not horticultural temperature guidance.
 
-- species/：稳定 ID，每种一份 JSON，逐主张 source_id。
-- trade-names/：商品名、候选种、状态及所需证据。provisional 不等于 verified，unresolved 不强行映射。
-- cultivars/：待可靠证据后扩展，不造正式名称。
-- schemas/：MVP 结构；care_profiles 当前必须为空，待建立区分实测/试养、条件、单位、样本和复核的模型。
-- 私人 SQLite 收藏仍使用 v1.3 原有工具，不能提交到此目录。
+[50种索引](species-index.md) · [观叶研究索引](foliage-index.json) · [商品名映射](trade-names/aliases.json) · [结构规范](schemas/species.schema.json)
 
-更新时应逐项查阅原始来源、记录日期；缓存超过180天提醒复核（不是自动判为错误）。如无网络，注明缓存日期；不冒充实时核验。优先查当前权威学名、同名冲突、来源与实株信息。不能仅凭缓存判断某一克隆。新增数据必须通过测试，外部资料权利需核查。
+The six editorial groups prioritize leaf-vein/texture, broad/round/thick leaves, small/compact foliage, splash/texture, coloration, and unusual forms. They are **D-level research queues**, not confirmed genetic or cultivar traits. No ranking or claim of cultivar-wide effect. Variegation/splash/color must be checked against the actual clone. No cultivar optimum, trial dose or hardiness threshold has been imported as evidence; all 50 care_profiles are empty intentionally.
+
+Sources: IPNI and World Checklist of Vascular Plants 2026 via POWO, Royal Botanic Gardens, Kew; Kew Names and Taxonomic Backbone and Kew Backbone Distributions are CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Per-record attribution and links supplied; Chinese summaries are adaptations. The repository's MIT license covers original code/documentation and does not override third-party data/image rights. No photos bundled.
+
+Use the existing read-only lookup, refresh accepted names and ranges when generating cards, explicitly distinguish known from missing. Do not mistake broad native biome for optimal indoor conditions. Private SQLite records remain separate. The three historical trade-name records are preserved. Synonyms do not count toward species totals; Hoya villosa is mapped to globulosa in the taxonomic claim, not an additional species. Hoya macrophylla Wight is not Hoya macrophylla Blume; ambiguous authorless trade names must not be automatically resolved.
