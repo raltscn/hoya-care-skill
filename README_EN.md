@@ -33,3 +33,6 @@ Adds actual-photo review instructions, human-annotated trait calculations and co
 
 ## v1.6.0 — Local Visual Workbench (Codex)
 Interactive loopback browser workbench for collection, care checks, rack positions/ranges, local side-by-side photo annotation, CSV sensor trends, fertilizer arithmetic and 50 mm label printing. Existing schema 2, read-only by default; confirmed writes via explicit --write. No photo upload, automatic diagnosis, remote devices or aggregate scoring. See [workbench](skills/hoya-care/references/workbench.md). Run `python scripts/hoya_workbench.py --db PRIVATE.sqlite3` from the installed skill directory. Runtime requires only Python 3.10+ and a modern browser. Build with `python scripts/build_packages.py --output build/v1.6.0`.
+
+### v1.6.1 — Collection label naming
+Established cultivar names take priority. When unavailable, a traceable trade name may serve as a provisional collection-label cultivar in straight single quotes; this does not establish it under the ICNCP. Trait codes remain in parentheses. Existing collection data and Schema 2 are unchanged.
