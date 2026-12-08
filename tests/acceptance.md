@@ -55,3 +55,10 @@ Run automated tests using python -m unittest discover -s tests -v. Manual client
 - Enter measured rack ranges, actual placements and fresh plant checks; stale/estimated/missing readings do not assert compatibility. Root or health concern pauses intensified cultivation. No calendar-only irrigation/fertilizer or automatic actions.
 - Review a defined experiment with same mature observation groups and unique dates; no causal claim. Export JSON and offline HTML to new paths, no upload or overwrite.
 - Actual Codex runtime and real plant observations are separate from automated tests.
+
+## v1.5 Codex manual acceptance
+- View user-authorized actual Hoya photographs; label observations vs hypotheses and missing root/leaf/environment evidence. Check silver loss, reversion, elongation and light damage; no forced species identification or fabricated pixel measurements.
+- Compare standardized mature leaf photographs with explicit annotation and estimated values separated; reject incompatible metadata, same content, wrong dates and paths; never infer thickness.
+- Import timestamped sensor CSV, ensure gaps and missing measurements are explicit, no full-day DLI for incomplete coverage. Test with fixed timezone offset and measured leaf temperature.
+- Run experiment review with health and rack gates, fertilizer calculations and reduced combined profile, static dashboard and group descriptive stats; no causal claims or automatic actions. Schema 2 unchanged.
+- Verify privacy, local Codex runtime and actual visual interpretation separately from CI.

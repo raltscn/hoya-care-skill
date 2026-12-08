@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 — 2026-12-08
+
+- Add Codex actual-photo diagnostic workflow, manual annotation/explicit estimate calculations, comparable-photo metadata and local image path/hash validation.
+- Add sensor CSV timestamp and unit validation, paired VPD and coverage-aware DLI integration; no missing-data extrapolation.
+- Add health/phase/rack-gated experiment review, personal fertilizer profile arithmetic, static local dashboard and descriptive multi-plant statistics; seasonal management guidance.
+- Keep schema 2 unchanged, private sidecars outside public repo, no automatic device control or image classifier; retain all existing care functions and sole Violet example.
+
 ## 1.4.0 — 2026-12-08
 
 - Add Codex-first daily collection management, schema 2 and explicit transactional migration with verified schema 1 backup.

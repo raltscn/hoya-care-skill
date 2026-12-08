@@ -6,7 +6,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/hoya-care"
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 
 PACKAGE_FILES = (
     "LICENSE",
@@ -17,9 +17,14 @@ PACKAGE_FILES = (
     "assets/collection-records.json",
     "assets/experiment-log.csv",
     "assets/experiment-log.md",
+    "assets/fertilizer-profile.json",
+    "assets/group-comparison.json",
     "assets/management-input.json",
+    "assets/photo-annotation.json",
     "assets/plant-label-template.md",
     "assets/rack-input.json",
+    "assets/sensor-input.csv",
+    "references/adaptive-review.md",
     "references/basic-care.md",
     "references/calculators.md",
     "references/codex-workflow.md",
@@ -39,18 +44,23 @@ PACKAGE_FILES = (
     "references/presentation.md",
     "references/rack-matching.md",
     "references/research-standards.md",
+    "references/sensor-data.md",
     "references/silver-splash.md",
     "references/substrate-watering.md",
     "references/taxonomy.md",
     "references/temperature-humidity.md",
     "references/troubleshooting.md",
     "references/variegation.md",
+    "references/visual-diagnosis.md",
     "references/vpd-management.md",
     "scripts/hoya_atlas.py",
     "scripts/hoya_calc.py",
     "scripts/hoya_manage.py",
     "scripts/hoya_rack.py",
+    "scripts/hoya_review.py",
+    "scripts/hoya_sensor.py",
     "scripts/hoya_store.py",
+    "scripts/hoya_visual.py",
 )
 
 def sources(skill=SKILL):
@@ -93,7 +103,7 @@ def build(output, skill=SKILL):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.4.0")
+    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.5.0")
     args = parser.parse_args()
     for product in build(args.output):
         print(product)

@@ -52,10 +52,14 @@ git clone https://github.com/raltscn/hoya-care-skill.git
 新增 [日常管理](skills/hoya-care/references/daily-management.md)：本地批量导入预检/事务回滚/去重，持久化养护架测量及实际摆放，基于当前检查的养护清单，同类成熟观察的控养实验复盘，私人 HTML 总览与 JSON 导出。新库 schema 2；旧 schema 1 基础功能可继续使用，新功能需先显式备份迁移，绝不随技能自动迁移。没有实际数据时留空，示例或测试数据不属于个人档案。
 构建：`python scripts/build_packages.py --output build/v1.4.0`；测试：`python -m unittest discover -s tests -v`。旧版安装包仅为历史归档。
 
+## v1.5 视觉诊断与精准控养优化版（Codex）
+新增 [实拍视觉诊断](skills/hoya-care/references/visual-diagnosis.md)、人工标注性状量化与历史照片比较、[传感器CSV](skills/hoya-care/references/sensor-data.md) 覆盖率/DLI/VPD计算、[实验复盘与个性化肥料](skills/hoya-care/references/adaptive-review.md)、离线收藏面板及多株描述统计。没有新增数据库迁移，私人侧文件仅授权本地使用。视觉诊断由 Codex 实际看图，脚本不自动识别/分割；不把数据变化当因果。
+构建：`python scripts/build_packages.py --output build/v1.5.0`；测试：`python -m unittest discover -s tests -v`。
+
 ## 示例与贡献
 
 [紫罗兰球兰（Violet，身份待确认）](examples/hoya-lacunosa-violet.md) · [验收用例](tests/acceptance.md)
 
 欢迎通过 Issue/PR 补充可复核的品种证据、肥料原包装、对照栽培记录。请说明条件、样本、时间、来源；不要上传无授权图片或个人信息。
 
-当前版本：1.4.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。
+当前版本：1.5.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。

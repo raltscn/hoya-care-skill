@@ -27,3 +27,6 @@ Codex is the maintained target. Adds skill interface metadata, opt-in local SQLi
 
 ## v1.4.0 — Daily Collection Management (Codex)
 Adds dry-run/atomic batch import, persisted rack measurements and placements, observation-based care checklists, comparable experiment review and private HTML/JSON exports. Schema 1 basic records remain readable; schema 2 management requires explicit backup migration. No automatic irrigation, fertilizer, remote upload or fictional observations. See [daily management](skills/hoya-care/references/daily-management.md). Build v1.4 via `python scripts/build_packages.py --output build/v1.4.0`.
+
+## v1.5.0 — Visual Diagnosis and Precision Review (Codex)
+Adds actual-photo review instructions, human-annotated trait calculations and comparable-photo checks, sensor CSV coverage/DLI/VPD summaries, gated experiment review, personal fertilizer arithmetic, static offline dashboard and descriptive multi-plant statistics. No image classifier, automatic equipment control, or schema change; private sidecar files remain local. See [visual diagnosis](skills/hoya-care/references/visual-diagnosis.md), [sensor data](skills/hoya-care/references/sensor-data.md), [adaptive review](skills/hoya-care/references/adaptive-review.md). Build via `python scripts/build_packages.py --output build/v1.5.0`.

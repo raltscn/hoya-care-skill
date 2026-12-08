@@ -1,0 +1,19 @@
+{
+  "photo_id": "",
+  "plant_id": "",
+  "branch_id": "",
+  "date": "",
+  "file": "",
+  "rights": "",
+  "stage": "",
+  "cohort": "",
+  "view": "",
+  "lighting": "",
+  "camera_setup": "",
+  "annotation_method": "",
+  "basis": "",
+  "sample_count": null,
+  "mature": null,
+  "health": "unknown",
+  "annotations": {}
+}

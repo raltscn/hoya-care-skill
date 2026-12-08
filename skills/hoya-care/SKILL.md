@@ -1,10 +1,10 @@
 ---
 name: hoya-care
-description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 本地收藏档案、养护架、控养记录、HTML养护图鉴、批量录入、每日养护清单、控养复盘 and Hoya care requests.
+description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 本地收藏档案、养护架、控养记录、HTML养护图鉴、批量录入、每日养护清单、控养复盘、实拍照片诊断、历史照片、传感器CSV、施肥档案 and Hoya care requests.
 license: MIT
 metadata:
   author: raltscn
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 # Hoya Care
 
@@ -46,3 +46,9 @@ metadata:
 - 批量收藏、环境测量与实际摆放、每日养护清单、实验复盘或本地总览时，读 [日常收藏管理](references/daily-management.md)，使用 [hoya_manage.py](scripts/hoya_manage.py) 及 [空白批量模板](assets/management-input.json)。
 - 本地数据库仅在授权路径操作。v1.3 schema 1 继续支持基础查询；新管理功能须经明确授权先备份、显式迁移 schema 2，不擅自替换旧库。导入先预检，用户授权才 apply；冲突不覆盖，整批回滚。
 - 优先实际阶段、基质、根系与最新健康检查；估算/缺失/过期环境不确认匹配。养护清单不是执行指令，不按时间自动浇水施肥。观测变化不作因果结论，复盘确认健康后再讨论强化控养。私人记录、导出与备份不上传/提交。
+
+## v1.5 视觉诊断与精准控养优化（按需）
+- 照片诊断先实际查看授权图，读取 [视觉诊断](references/visual-diagnosis.md)，区分观察、候选、证据、补测与回退。用 [hoya_visual.py](scripts/hoya_visual.py) 计算真实人工标注或显式视觉估计并检查可比元数据；脚本不是视觉模型，不自动分割或鉴定，不能从照片推断厚度。保留无图时默认文字图鉴。
+- 传感器使用 [传感器CSV](references/sensor-data.md) 和 [hoya_sensor.py](scripts/hoya_sensor.py)，缺测不外推，日积分完整覆盖才称全日 DLI；配对温湿度与实测叶温计算，固定时区及间隔要明确。
+- 历史实验调整、个人肥料、组间对照与离线面板读 [复盘与肥料](references/adaptive-review.md)，使用 [hoya_review.py](scripts/hoya_review.py)，先健康/阶段/环境门槛，再按单变量设计；描述统计非因果，肥料数学减量非安全保证。
+- 保持 schema 2 不新增迁移；授权照片、标注、原始CSV、肥料档案与对照文件存用户私有位置，不默认写入、复制、上传或提交。所有新模块按需加载，不能为了图片诊断编造数据。
