@@ -48,3 +48,10 @@ Run automated tests using python -m unittest discover -s tests -v. Manual client
 - Compare two rack positions with measured and missing values; no unknown position presented as confirmed suitable, no equipment actuation.
 - Export offline HTML with zero photos and authorized local PNG/JPEG; inspect print layout, missing-image behavior, escaped input and source links. Never publish without authorization.
 - CI tests verify implementation, not real Codex invocation, actual GUI rendering or Hoya biological outcome.
+
+## v1.4 Codex manual acceptance
+- Existing private schema 1: status then explicit migration with separate backup only after approval; old data preserved. Fresh schema 2 empty. Repeat migration is harmless; unknown schema rejected.
+- Preview a batch, confirm no persistent write; apply explicitly, replay exact records skipped, conflicting ID or invalid foreign key rolls back the full batch.
+- Enter measured rack ranges, actual placements and fresh plant checks; stale/estimated/missing readings do not assert compatibility. Root or health concern pauses intensified cultivation. No calendar-only irrigation/fertilizer or automatic actions.
+- Review a defined experiment with same mature observation groups and unique dates; no causal claim. Export JSON and offline HTML to new paths, no upload or overwrite.
+- Actual Codex runtime and real plant observations are separate from automated tests.

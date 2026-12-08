@@ -6,11 +6,63 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/hoya-care"
-VERSION = "1.3.0"
+VERSION = "1.4.0"
+
+PACKAGE_FILES = (
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "assets/atlas-input.json",
+    "assets/care-card-template.md",
+    "assets/collection-records.json",
+    "assets/experiment-log.csv",
+    "assets/experiment-log.md",
+    "assets/management-input.json",
+    "assets/plant-label-template.md",
+    "assets/rack-input.json",
+    "references/basic-care.md",
+    "references/calculators.md",
+    "references/codex-workflow.md",
+    "references/collection-data.md",
+    "references/coloration.md",
+    "references/compact-growth.md",
+    "references/daily-management.md",
+    "references/growth-stages.md",
+    "references/html-atlas.md",
+    "references/leaf-morphology.md",
+    "references/leaf-texture.md",
+    "references/lighting.md",
+    "references/multi-goal.md",
+    "references/nutricote-fertilizer.md",
+    "references/peters-fertilizer.md",
+    "references/precision-cultivation.md",
+    "references/presentation.md",
+    "references/rack-matching.md",
+    "references/research-standards.md",
+    "references/silver-splash.md",
+    "references/substrate-watering.md",
+    "references/taxonomy.md",
+    "references/temperature-humidity.md",
+    "references/troubleshooting.md",
+    "references/variegation.md",
+    "references/vpd-management.md",
+    "scripts/hoya_atlas.py",
+    "scripts/hoya_calc.py",
+    "scripts/hoya_manage.py",
+    "scripts/hoya_rack.py",
+    "scripts/hoya_store.py",
+)
 
 def sources(skill=SKILL):
-    return sorted((p for p in skill.rglob("*") if p.is_file() and not p.is_symlink()
-                  and "__pycache__" not in p.parts and (p.suffix in {".md", ".py", ".csv", ".json", ".yaml"} or p.name == "LICENSE")), key=lambda p: p.relative_to(skill).as_posix())
+    # Explicit allowlist: never recursively include user archives, logs or arbitrary JSON.
+    skill=Path(skill).resolve()
+    result=[]
+    for rel in PACKAGE_FILES:
+        p=skill/rel
+        if not p.is_file() or any(x.is_symlink() for x in [p,*p.parents] if x!=skill and x.is_relative_to(skill)):
+            raise ValueError(f"missing or symlinked packaged file: {rel}")
+        result.append(p)
+    return result
 
 def build(output, skill=SKILL):
     output = Path(output)
@@ -33,13 +85,13 @@ def build(output, skill=SKILL):
             continue
         parts.append("## Source: " + p.relative_to(skill).as_posix() + "\n\n" + p.read_text(encoding="utf-8").rstrip())
     (output / f"hoya-care-single-v{VERSION}.md").write_bytes(("\n\n".join(parts) + "\n").encode("utf-8"))
-    products = sorted(output.glob(f"hoya-care-*-v{VERSION}.*"))
+    products = sorted([output / f"hoya-care-standard-v{VERSION}.zip", output / f"hoya-care-single-v{VERSION}.md"])
     (output / "SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in products), encoding="ascii", newline="\n")
     return products
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.3.0")
+    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.4.0")
     args = parser.parse_args()
     for product in build(args.output):
         print(product)

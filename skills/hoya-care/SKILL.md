@@ -1,10 +1,10 @@
 ---
 name: hoya-care
-description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 本地收藏档案、养护架、控养记录、HTML养护图鉴 and Hoya care requests.
+description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 本地收藏档案、养护架、控养记录、HTML养护图鉴、批量录入、每日养护清单、控养复盘 and Hoya care requests.
 license: MIT
 metadata:
   author: raltscn
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 # Hoya Care
 
@@ -41,3 +41,8 @@ metadata:
 - 收藏与实验：按 [本地档案](references/collection-data.md) 使用 [hoya_store.py](scripts/hoya_store.py)，用户指定本地私有库；仅授权时读写、备份。身份/来源/观察分开，缓存不替代当前联网；不默认写入、上传或提交私人数据。
 - 分区：按 [养护架匹配](references/rack-matching.md) 使用 [hoya_rack.py](scripts/hoya_rack.py)，基于实测环境与阶段限制，未知不推定合适；脚本不控制设备。
 - 导出：按 [HTML 图鉴](references/html-atlas.md) 使用 [hoya_atlas.py](scripts/hoya_atlas.py) 保存自包含HTML；真实授权照片或可信来源链接，禁止伪造图像，不覆盖已有文件。公开前核查身份、授权、隐私和所有必填养护内容。
+
+## v1.4 日常管理（按需）
+- 批量收藏、环境测量与实际摆放、每日养护清单、实验复盘或本地总览时，读 [日常收藏管理](references/daily-management.md)，使用 [hoya_manage.py](scripts/hoya_manage.py) 及 [空白批量模板](assets/management-input.json)。
+- 本地数据库仅在授权路径操作。v1.3 schema 1 继续支持基础查询；新管理功能须经明确授权先备份、显式迁移 schema 2，不擅自替换旧库。导入先预检，用户授权才 apply；冲突不覆盖，整批回滚。
+- 优先实际阶段、基质、根系与最新健康检查；估算/缺失/过期环境不确认匹配。养护清单不是执行指令，不按时间自动浇水施肥。观测变化不作因果结论，复盘确认健康后再讨论强化控养。私人记录、导出与备份不上传/提交。

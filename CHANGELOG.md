@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 — 2026-12-08
+
+- Add Codex-first daily collection management, schema 2 and explicit transactional migration with verified schema 1 backup.
+- Add dry-run batch import, exact replay deduplication and atomic conflict rollback; persist measurements, profiles, placements, checks, events and experiment definitions.
+- Add observation-driven care checklists, conservative stale/estimated-data handling, comparable experiment reviews and private offline HTML/JSON exports.
+- Preserve all v1.2/v1.3 features and Violet as sole example; extend cross-platform regression coverage. No automatic care actions or fabricated collection records.
+
 ## 1.3.0 — 2026-12-07
 
 - Codex-first maintenance and agents/openai.yaml interface metadata; freeze historical Doubao package.

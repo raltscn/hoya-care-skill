@@ -1,11 +1,14 @@
-# Codex 安装与升级（v1.3.0）
+# Codex 安装与升级（v1.4.0）
 推荐在本地 Codex 中使用 $skill-installer 从 https://github.com/raltscn/hoya-care-skill 安装 skills/hoya-care；选择用户级全局技能，当前官方用户级目录示例为 ~/.agents/skills/，旧安装可能不同；实际路径由客户端返回。参考 https://developers.openai.com/api/reference/cli 。旧版先确认安装位置与版本，备份后安全更新完整目录，不重复安装；个人 SQLite 与照片单独备份，不能随技能目录覆盖。
 
 更新后新会话执行 $hoya-care；检查 agents/openai.yaml、references、assets、scripts、LICENSE。若技能未识别，按当前 Codex 文档重新加载或重启客户端。官方资料：https://developers.openai.com/plugins/concepts/skills 。
 
-测试：仓库根目录 `python -m unittest discover -s tests -v`（Windows 可用 py -3）。构建 `python scripts/build_packages.py --output build/v1.3.0`；标准ZIP内为 hoya-care/，含 Codex 元数据。CI 上传构建产物，检查 SHA256SUMS。单文件仅为文字参考，不含可执行脚本。旧 dist 仅为历史 v1.2.0；暂不维护豆包。
+测试：仓库根目录 `python -m unittest discover -s tests -v`（Windows 可用 py -3）。构建 `python scripts/build_packages.py --output build/v1.4.0`；标准ZIP内为 hoya-care/，含 Codex 元数据。CI 上传构建产物，检查 SHA256SUMS。单文件仅为文字参考，不含可执行脚本。旧 dist 仅为历史 v1.2.0；暂不维护豆包。
 
 客户端实测：调用紫罗兰完整图鉴、VPD/肥料计算、临时私有SQLite记录与趋势、实测养护架匹配、无图片HTML导出；联网验证学名及商品名，不能联网时明确。安装/运行、代码测试、真实植物试养是不同验收层级。不要在公共仓库内创建真实私人档案。
+
+## v1.4 数据库升级与验收
+用户级技能更新不会自动迁移私人 SQLite。检查 schema，用户同意后为旧库指定新的独立备份路径再迁移；新库为空。按 [日常管理](../skills/hoya-care/references/daily-management.md) 测试导入预检/事务、养护架测量、清单、实验复盘、HTML/JSON导出。使用临时数据验收，不把测试数据写入真实收藏。
 
 ## v1.2 历史安装说明
 # 安装与跨平台

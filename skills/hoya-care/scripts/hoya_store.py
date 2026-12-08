@@ -9,7 +9,8 @@ import re
 import sqlite3
 from urllib.parse import urlsplit
 
-VERSION = 1
+VERSION = 2
+SUPPORTED_VERSIONS = {1, 2}
 METRICS = {"internode_mm":"mm", "leaf_length_mm":"mm", "leaf_width_mm":"mm",
            "leaf_thickness_mm":"mm", "leaf_ratio":"ratio", "silver_pct":"%",
            "variegation_pct":"%", "color_pct":"%", "leaf_count":"count"}
@@ -66,17 +67,37 @@ def db_connect(path, write=False):
     conn = sqlite3.connect(p.as_uri()+("?mode=rw" if write else "?mode=ro"), uri=True)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys=ON")
-    if conn.execute("PRAGMA user_version").fetchone()[0] != VERSION:
+    if schema_version(conn) not in SUPPORTED_VERSIONS:
         conn.close()
         raise ValueError("unknown database schema; backup and migrate separately")
     return conn
+
+def schema_version(conn):
+    return conn.execute("PRAGMA user_version").fetchone()[0]
+
+def create_management_schema(conn):
+    # Individual statements preserve the caller's transaction during migration.
+    conn.execute("CREATE TABLE rack_positions(position_id TEXT PRIMARY KEY, data TEXT NOT NULL)")
+    conn.execute("""CREATE TABLE management_records(
+        seq INTEGER PRIMARY KEY,
+        kind TEXT NOT NULL CHECK(kind IN ('measurement','profile','placement','check','event','experiment')),
+        record_id TEXT NOT NULL,
+        plant_id TEXT REFERENCES plants(plant_id),
+        position_id TEXT REFERENCES rack_positions(position_id),
+        observed TEXT NOT NULL,
+        data TEXT NOT NULL,
+        UNIQUE(kind,record_id))""")
+    conn.execute("CREATE INDEX management_plant ON management_records(kind,plant_id,observed,seq)")
+    conn.execute("CREATE INDEX management_position ON management_records(kind,position_id,observed,seq)")
+    conn.execute("PRAGMA user_version=2")
 
 def init(path):
     p = Path(path).expanduser().resolve()
     if p.exists():
         with closing(db_connect(p)) as conn:
             conn.execute("SELECT plant_id FROM plants LIMIT 1")
-        return {"schema_version":VERSION,"created":False,"path":str(p)}
+            version = schema_version(conn)
+        return {"schema_version":version,"created":False,"path":str(p)}
     p.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive create avoids overwriting a concurrently created database.
     with p.open("xb"):
@@ -93,6 +114,8 @@ def init(path):
             checked_date TEXT NOT NULL, data TEXT NOT NULL);
         PRAGMA user_version=1;
         """)
+        conn.execute("BEGIN IMMEDIATE")
+        create_management_schema(conn)
     return {"schema_version":VERSION,"created":True,"path":str(p)}
 
 def dump(obj):
