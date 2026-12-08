@@ -69,3 +69,9 @@ Run automated tests using python -m unittest discover -s tests -v. Manual client
 - Load sensor CSV with complete/incomplete days, inspect chart gaps and coverage table. Confirm fertilizer mode arithmetic and actual event history.
 - Select multiple plants and print preview at 100%, check 50 mm widths with physical ruler and label overflow; browser settings can alter scale.
 - Check loopback only, no external requests, CSRF/Host/token protections, no auto writes or migration. Close local server with Ctrl+C. Device integration and aggregate biological score intentionally deferred.
+
+## v1.6.1 naming regression (manual)
+- Verified cultivar and traceable provisional trade name: both use straight single quotes, status remains separate in care card; no registration requirement.
+- Violet / Asami OV / Asami IV: format `H. lacunosa 'Violet'`, `H. lacunosa 'Asami' (OV)`, `H. lacunosa 'Asami' (IV)` when supported. Species italic, cultivar and trait normal; full Chinese on second line.
+- Lumina vs Princess Lumina: do not merge without evidence. Pizza spelling is not inferred from Chinese 披萨裂瓣. 番茄球兰 is not automatically assigned to lacunosa; retract affected care data and verify identity anew.
+- Legacy parentheses may be locality, collector code or trade name; no blanket conversion. Unknown species remains H. sp.; no database migration or automatic writes. Print preview matches verified input.
