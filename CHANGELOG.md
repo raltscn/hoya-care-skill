@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1 — Cultivar naming standardization
+
+- Use straight single quotes for established cultivar names or evidence-backed provisional trade names on collection labels; record naming status separately.
+- Standardize trait codes, update the Violet example and collection template, and add naming regression cases.
+- Keep Schema 2 and legacy records unchanged; never reinterpret all parenthetical tokens as cultivars.
+
 ## 1.6.0 — 2026-12-08
 
 - Add local browser workbench with collection editing, confirmed check/event imports, actual rack positions and measurements, fertilizer arithmetic and two-line label printing.
