@@ -65,6 +65,8 @@ def sources(skill=SKILL):
     return result
 
 def build(output, skill=SKILL):
+    # Use the same canonical root as sources(), including Windows short-path aliases.
+    skill = Path(skill).resolve()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     files = sources(skill)
