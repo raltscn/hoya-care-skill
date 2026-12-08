@@ -62,3 +62,10 @@ Run automated tests using python -m unittest discover -s tests -v. Manual client
 - Import timestamped sensor CSV, ensure gaps and missing measurements are explicit, no full-day DLI for incomplete coverage. Test with fixed timezone offset and measured leaf temperature.
 - Run experiment review with health and rack gates, fertilizer calculations and reduced combined profile, static dashboard and group descriptive stats; no causal claims or automatic actions. Schema 2 unchanged.
 - Verify privacy, local Codex runtime and actual visual interpretation separately from CI.
+
+## v1.6 Codex / browser manual acceptance
+- Use temporary schema 2 DB, start read-only, browse collection/rack/history and verify no persistent writes; restart explicitly with --write, preview then confirm test data. Test stale concurrent edit.
+- Drop two authorized photos, mark leaf and silver polygons (including explicit no-silver and unfinished annotation), draw axes, confirm comparability and dates, export JSON without original bytes. Check visual results and compare identical photo rejection. Attach photos in Codex for actual diagnosis.
+- Load sensor CSV with complete/incomplete days, inspect chart gaps and coverage table. Confirm fertilizer mode arithmetic and actual event history.
+- Select multiple plants and print preview at 100%, check 50 mm widths with physical ruler and label overflow; browser settings can alter scale.
+- Check loopback only, no external requests, CSRF/Host/token protections, no auto writes or migration. Close local server with Ctrl+C. Device integration and aggregate biological score intentionally deferred.

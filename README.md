@@ -56,10 +56,19 @@ git clone https://github.com/raltscn/hoya-care-skill.git
 新增 [实拍视觉诊断](skills/hoya-care/references/visual-diagnosis.md)、人工标注性状量化与历史照片比较、[传感器CSV](skills/hoya-care/references/sensor-data.md) 覆盖率/DLI/VPD计算、[实验复盘与个性化肥料](skills/hoya-care/references/adaptive-review.md)、离线收藏面板及多株描述统计。没有新增数据库迁移，私人侧文件仅授权本地使用。视觉诊断由 Codex 实际看图，脚本不自动识别/分割；不把数据变化当因果。
 构建：`python scripts/build_packages.py --output build/v1.5.0`；测试：`python -m unittest discover -s tests -v`。
 
+## v1.6 球兰本地可视化工作台（Codex）
+新增可在 Windows 本地浏览器启动的交互工作台：收藏编辑与养护检查、实际位置与环境记录、历史照片并排人工标注、传感器CSV趋势、肥料核算、5cm两行标签批量打印。沿用 schema 2，不自动迁移；默认只读，明确授权才启用写入。照片仅在浏览器内处理，不发给服务端或云端；实际视觉诊断仍需在 Codex 中附图。
+
+启动（在实际技能目录，替换为本人已有私有数据库路径）：
+```powershell
+py -3 scripts/hoya_workbench.py --db "D:/HoyaPrivate/hoya.sqlite3"
+```
+详细说明：[工作台使用手册](skills/hoya-care/references/workbench.md)。Python 3.10+ 标准库和现代浏览器即可运行。暂不实现实时设备接入及综合实验评分。构建：`python scripts/build_packages.py --output build/v1.6.0`；测试：`python -m unittest discover -s tests -v`。
+
 ## 示例与贡献
 
 [紫罗兰球兰（Violet，身份待确认）](examples/hoya-lacunosa-violet.md) · [验收用例](tests/acceptance.md)
 
 欢迎通过 Issue/PR 补充可复核的品种证据、肥料原包装、对照栽培记录。请说明条件、样本、时间、来源；不要上传无授权图片或个人信息。
 
-当前版本：1.5.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。
+当前版本：1.6.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。

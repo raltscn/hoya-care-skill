@@ -12,3 +12,6 @@
 
 ## v1.5 实拍与传感器
 实际可看图才做视觉诊断；脚本仅计算用户/Codex 标注。传感器需明确时间偏移、单位与缺测。新增本地侧文件不改变 schema 2；详见 [视觉诊断](visual-diagnosis.md)、[传感器CSV](sensor-data.md) 与 [复盘](adaptive-review.md)。
+
+## v1.6 工作台
+按 [工作台说明](workbench.md) 在用户明确请求时启动本机服务。真实数据库路径须经确认；默认只读、Schema 2 保留，写入、照片和记录均需授权。不能以 HTTP/JS测试代替浏览器实际使用或 Codex 实际视觉诊断。

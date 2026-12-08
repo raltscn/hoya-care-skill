@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 — 2026-12-08
+
+- Add local browser workbench with collection editing, confirmed check/event imports, actual rack positions and measurements, fertilizer arithmetic and two-line label printing.
+- Add client-only drag/drop photos, side-by-side manual leaf/silver masks and projected axes, explicit comparability and local annotation export; actual visual diagnosis remains in Codex.
+- Add CSV day-range trend charts with coverage-aware DLI/VPD, preserve original CLI, schema 2 and sole Violet example.
+- Default read-only, loopback/Host/Origin/session checks, limited JSON requests, CSP and static allowlist; extend HTTP/compatibility tests and JS syntax check. Defer device integration and aggregate scoring pending evidence and protocols.
+
 ## 1.5.0 — 2026-12-08
 
 - Add Codex actual-photo diagnostic workflow, manual annotation/explicit estimate calculations, comparable-photo metadata and local image path/hash validation.

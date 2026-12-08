@@ -1,10 +1,10 @@
 ---
 name: hoya-care
-description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 本地收藏档案、养护架、控养记录、HTML养护图鉴、批量录入、每日养护清单、控养复盘、实拍照片诊断、历史照片、传感器CSV、施肥档案 and Hoya care requests.
+description: Generate evidence-aware Hoya identification, two-line plant labels, care cards, precision cultivation, fertilizer plans and troubleshooting. Use for 球兰、品种考证、植物标签、养护卡片、精品控养、腹肌、圆叶、厚叶、矮桩、发色、保锦、银斑、退斑、花多多、好康多 本地收藏档案、养护架、控养记录、HTML养护图鉴、批量录入、每日养护清单、控养复盘、实拍照片诊断、历史照片、传感器CSV、施肥档案、本地可视化工作台、照片标注、批量标签打印 and Hoya care requests.
 license: MIT
 metadata:
   author: raltscn
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 # Hoya Care
 
@@ -52,3 +52,8 @@ metadata:
 - 传感器使用 [传感器CSV](references/sensor-data.md) 和 [hoya_sensor.py](scripts/hoya_sensor.py)，缺测不外推，日积分完整覆盖才称全日 DLI；配对温湿度与实测叶温计算，固定时区及间隔要明确。
 - 历史实验调整、个人肥料、组间对照与离线面板读 [复盘与肥料](references/adaptive-review.md)，使用 [hoya_review.py](scripts/hoya_review.py)，先健康/阶段/环境门槛，再按单变量设计；描述统计非因果，肥料数学减量非安全保证。
 - 保持 schema 2 不新增迁移；授权照片、标注、原始CSV、肥料档案与对照文件存用户私有位置，不默认写入、复制、上传或提交。所有新模块按需加载，不能为了图片诊断编造数据。
+
+## v1.6 本地可视化工作台（按需）
+- 用户要求打开/使用工作台、照片并排标注、传感器趋势或标签批量打印时，阅读 [工作台说明](references/workbench.md)，使用 [hoya_workbench.py](scripts/hoya_workbench.py)。仅在用户明确要求且授权本机路径时启动；普通单品种问答不启动服务。
+- 复用已有 schema 2，默认只读；不自动创建/迁移数据库，不自动后台运行或开放网络。启用写入需明确用户同意，重要改动先独立备份，逐次确认事务。所有私人数据仅授权本地使用。
+- 照片在浏览器内人工标注，实际视觉诊断仍在 Codex 中查看用户授权原图，不假装自动模型或自动病害识别。实测与估算、缺失覆盖、试养与因果的原有约束不变。实时传感器接入及综合评分不在本版。
