@@ -6,7 +6,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/hoya-care"
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 
 PACKAGE_FILES = (
     "LICENSE",
@@ -108,7 +108,7 @@ def build(output, skill=SKILL):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.6.0")
+    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.6.1")
     args = parser.parse_args()
     for product in build(args.output):
         print(product)
