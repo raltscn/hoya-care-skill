@@ -4,7 +4,7 @@ description: Generate evidence-aware Hoya identification, two-line plant labels,
 license: MIT
 metadata:
   author: raltscn
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 # Hoya Care
 
@@ -12,7 +12,7 @@ metadata:
 
 ## 工作流
 1. 读取 [分类与命名](references/taxonomy.md)、[证据规范](references/research-standards.md)。核对学名、中文商品名、园艺名、来源与生态。对每个品种主动核查当前接受学名与国内外流通名；优先正式中文名，其次国内商品名，纠正明显错字，缺少统一译名时注明建议译名。必要时联网搜索；没有网络时明确未核实。存在歧义时给暂定映射/候选与所需鉴定证据，绝不捏造。
-2. 按 [标签模板](assets/plant-label-template.md) 生成 5 cm 两行手写极简标签。无可靠种级身份时不得强行定种。
+2. 按 [标签模板](assets/plant-label-template.md) 生成 5 cm 两行手写极简标签。无可靠种级身份时不得强行定种。正式栽培品种名优先；缺少时将已核查且对应植株的商品名作为暂用 Cultivar（直单引号、正体），性状代码末尾圆括号。档案记录名称来源及命名地位，不能凭空翻译或把暂用名冒充正式确立名称。
 3. 读取 [基础养护](references/basic-care.md)、[光照](references/lighting.md)、[温湿度](references/temperature-humidity.md)、[基质与浇水](references/substrate-watering.md)。按实际品种生态、植株阶段、栽培方式制定普通与精品两组参数。读取 [生长阶段](references/growth-stages.md) 与 [VPD管理](references/vpd-management.md)，给日夜温湿度配对及空气/叶VPD；叶温未知则注明。
 4. 读取 [精品控养](references/precision-cultivation.md)，逐项判断腹肌纹理/叶脉、厚度与圆润、发色、短节间、锦化、银斑是否适用。无遗传基础的性状标不适用，不能硬造。按需读取六类专项模块及 [多目标](references/multi-goal.md)，最终给一套可执行参数而非叠加各目标。
 5. 读取 [花多多](references/peters-fertilizer.md)、[好康多](references/nutricote-fertilizer.md)。核实厂家现行配方与地区规格；给单用液肥、单用控释肥、联合减量三种可选方案。禁止默认叠加全剂量。
@@ -57,3 +57,6 @@ metadata:
 - 用户要求打开/使用工作台、照片并排标注、传感器趋势或标签批量打印时，阅读 [工作台说明](references/workbench.md)，使用 [hoya_workbench.py](scripts/hoya_workbench.py)。仅在用户明确要求且授权本机路径时启动；普通单品种问答不启动服务。
 - 复用已有 schema 2，默认只读；不自动创建/迁移数据库，不自动后台运行或开放网络。启用写入需明确用户同意，重要改动先独立备份，逐次确认事务。所有私人数据仅授权本地使用。
 - 照片在浏览器内人工标注，实际视觉诊断仍在 Codex 中查看用户授权原图，不假装自动模型或自动病害识别。实测与估算、缺失覆盖、试养与因果的原有约束不变。实时传感器接入及综合评分不在本版。
+
+## v1.6.1 收藏标签命名标准化
+- 统一正式 Cultivar 与暂用商品名的标签版式，独立记录物种身份和园艺名称命名地位；旧括号内容不能在未核查时批量转成品种名。保留 Schema 2，不自动迁移私人收藏。
