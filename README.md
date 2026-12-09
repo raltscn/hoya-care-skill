@@ -65,10 +65,26 @@ py -3 scripts/hoya_workbench.py --db "D:/HoyaPrivate/hoya.sqlite3"
 ```
 详细说明：[工作台使用手册](skills/hoya-care/references/workbench.md)。Python 3.10+ 标准库和现代浏览器即可运行。暂不实现实时设备接入及综合实验评分。构建：`python scripts/build_packages.py --output build/v1.6.0`；测试：`python -m unittest discover -s tests -v`。
 
+## v1.7 Visual Workbench Pro · 可视化工作台增强版（Codex）
+
+- 私有原图与标注档案：可选择独立授权目录，逐次确认保存；保留历史修订、SHA256 去重与并发版本检查，重新启动后载入、编辑并保存新版本。收藏库仍为 Schema 2。
+- 半自动轮廓：用户选择叶内种子点、颜色容差；96方向径向颜色搜索给候选轮廓，人工确认后才计量。不是机器学习分割、品种鉴定或健康诊断。
+- 拖拽养护架：只预选目标位置，实际摆放后确认保存；专业5 cm标签增加三种高度、份数与校准线。
+- 传感器：按实际位置保存日摘要、数据覆盖率及原始CSV哈希，最长366日历史；同日冲突拒绝覆盖，缺失不插值。
+- 增加真实 Chrome 浏览器自动验收脚本及 Windows/Linux CI；仍需本人本机照片、打印设备和 Codex 视觉能力最终验收。
+
+启动（替换真实私有路径，档案目录需已存在）：
+```powershell
+py -3 scripts/hoya_workbench.py --db "D:/HoyaPrivate/hoya.sqlite3" --archive-dir "D:/HoyaPrivate/Archive"
+```
+默认只读；明确授权后添加 `--write`。也可使用 `scripts/start-workbench.ps1`。新档案文件只在确认保存后创建；不修改收藏数据库结构。请先读 [Pro 使用手册](skills/hoya-care/references/workbench-pro.md)。
+
+构建：`python scripts/build_packages.py --output build/v1.7.0`；标准库测试：`python -m unittest discover -s tests -v`。真实浏览器测试（仅测试环境需 Playwright）：`python tests/browser_workbench.py`。本地视觉模型与实时硬件接入暂缓。
+
 ## 示例与贡献
 
 [紫罗兰球兰（Violet，身份待确认）](examples/hoya-lacunosa-violet.md) · [验收用例](tests/acceptance.md)
 
 欢迎通过 Issue/PR 补充可复核的品种证据、肥料原包装、对照栽培记录。请说明条件、样本、时间、来源；不要上传无授权图片或个人信息。
 
-当前版本：1.6.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。
+当前版本：1.7.0。按 MIT 开源。肥水参数为保守试养示例，不构成保证；图片及外部资料的权利归原权利人。

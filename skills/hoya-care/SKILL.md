@@ -4,7 +4,7 @@ description: Generate evidence-aware Hoya identification, two-line plant labels,
 license: MIT
 metadata:
   author: raltscn
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 # Hoya Care
 
@@ -57,3 +57,9 @@ metadata:
 - 用户要求打开/使用工作台、照片并排标注、传感器趋势或标签批量打印时，阅读 [工作台说明](references/workbench.md)，使用 [hoya_workbench.py](scripts/hoya_workbench.py)。仅在用户明确要求且授权本机路径时启动；普通单品种问答不启动服务。
 - 复用已有 schema 2，默认只读；不自动创建/迁移数据库，不自动后台运行或开放网络。启用写入需明确用户同意，重要改动先独立备份，逐次确认事务。所有私人数据仅授权本地使用。
 - 照片在浏览器内人工标注，实际视觉诊断仍在 Codex 中查看用户授权原图，不假装自动模型或自动病害识别。实测与估算、缺失覆盖、试养与因果的原有约束不变。实时传感器接入及综合评分不在本版。
+
+## v1.7 Visual Workbench Pro（按需）
+- 阅读 [Pro 使用手册](references/workbench-pro.md) 及 [原工作台](references/workbench.md)。照片/传感器长期档案仅在用户指定已存在的私有目录后启用；默认只读，不自动保存。原图可能含EXIF等隐私信息，保存前逐次确认；只传本机127.0.0.1，不上传云端或提交 Git。
+- 使用 [hoya_archive.py](scripts/hoya_archive.py) 独立档案库，不迁移 Schema 2；版本冲突拒绝覆盖，旧版本保留。半自动轮廓仅颜色辅助候选，人工复核才接受；不冒充 AI 分割、鉴定或病害诊断。
+- 实际摆放拖放仅预选，记录真实移动需再次确认；传感器按位置和日摘要长期管理，缺测不补值；标签校准物理尺寸由用户实际打印验证。
+- Windows 快捷启动用 [start-workbench.ps1](scripts/start-workbench.ps1)，须用户明确授权并提供实际路径；不自动创建真实档案、后台运行或改变系统执行策略。真实浏览器测试与实际 Codex 看图/植物结果分开。未接入实时设备或本地视觉模型。

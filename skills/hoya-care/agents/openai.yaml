@@ -1,6 +1,6 @@
 interface:
-  display_name: "球兰收藏与精准控养工作台"
-  short_description: "球兰考证、实拍诊断、精准控养与本地可视化工作台"
+  display_name: "球兰收藏与精准控养 Pro 工作台"
+  short_description: "球兰考证、精准控养、视觉标注与私有收藏工作台"
   brand_color: "#557B55"
   default_prompt: "使用 $hoya-care 生成球兰养护图鉴，核实身份、分目标控养参数与证据；需要时保存本地档案。"
 policy:

@@ -6,7 +6,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/hoya-care"
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 
 PACKAGE_FILES = (
     "LICENSE",
@@ -24,6 +24,7 @@ PACKAGE_FILES = (
     "assets/plant-label-template.md",
     "assets/rack-input.json",
     "assets/sensor-input.csv",
+    "assets/workbench-pro.js",
     "assets/workbench.css",
     "assets/workbench.html",
     "assets/workbench.js",
@@ -56,7 +57,9 @@ PACKAGE_FILES = (
     "references/variegation.md",
     "references/visual-diagnosis.md",
     "references/vpd-management.md",
+    "references/workbench-pro.md",
     "references/workbench.md",
+    "scripts/hoya_archive.py",
     "scripts/hoya_atlas.py",
     "scripts/hoya_calc.py",
     "scripts/hoya_manage.py",
@@ -66,6 +69,7 @@ PACKAGE_FILES = (
     "scripts/hoya_store.py",
     "scripts/hoya_visual.py",
     "scripts/hoya_workbench.py",
+    "scripts/start-workbench.ps1",
 )
 
 def sources(skill=SKILL):
@@ -98,7 +102,7 @@ def build(output, skill=SKILL):
              "on platforms without scripts use formulas in references/calculators.md. "
              "Do not claim network, code or image access unless actually available."]
     for p in sorted(files, key=lambda p: (p.name != "SKILL.md", p.relative_to(skill).as_posix())):
-        if p.suffix in {".py", ".js", ".css", ".html"}:
+        if p.suffix in {".py", ".js", ".css", ".html", ".ps1"}:
             continue
         parts.append("## Source: " + p.relative_to(skill).as_posix() + "\n\n" + p.read_text(encoding="utf-8").rstrip())
     (output / f"hoya-care-single-v{VERSION}.md").write_bytes(("\n\n".join(parts) + "\n").encode("utf-8"))
@@ -108,7 +112,7 @@ def build(output, skill=SKILL):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.6.0")
+    parser.add_argument("--output", type=Path, default=ROOT/"build/v1.7.0")
     args = parser.parse_args()
     for product in build(args.output):
         print(product)

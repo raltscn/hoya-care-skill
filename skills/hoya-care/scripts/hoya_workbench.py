@@ -13,24 +13,44 @@ import hoya_manage as manage
 import hoya_store as store
 import hoya_sensor as sensor
 import hoya_review as review
+import hoya_archive as archive
 
 ASSETS=Path(__file__).resolve().parents[1]/"assets"
 MAX_BODY=2*1024*1024
 STATIC={"/":("workbench.html","text/html; charset=utf-8"),
         "/app.js":("workbench.js","text/javascript; charset=utf-8"),
-        "/style.css":("workbench.css","text/css; charset=utf-8")}
+        "/style.css":("workbench.css","text/css; charset=utf-8"),
+        "/pro.js":("workbench-pro.js","text/javascript; charset=utf-8")}
 CSP="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 class App:
-    def __init__(self,db,write=False):
+    def __init__(self,db,write=False,archive_dir=None):
         self.db=Path(db).expanduser().resolve()
         self.write=write
         self.token=secrets.token_urlsafe(32)
         with closing(store.db_connect(self.db)) as conn:
             manage.require_v2(conn)
+        self.archive=archive.Archive(archive_dir,self.db) if archive_dir else None
 
     def dispatch(self,op,data):
         if not isinstance(data,dict): raise ValueError("object required")
+        if op.startswith("archive-"):
+            if self.archive is None: raise ValueError("archive directory not configured")
+            if op in ("archive-save-photo","archive-save-sensor"): self.allow_write(data)
+            if op in ("archive-list","archive-save-photo"):
+                with closing(store.db_connect(self.db)) as conn:
+                    manage.assert_plant(conn,store.ident(data,"plant_id"))
+                return self.archive.list_photos(data["plant_id"]) if op=="archive-list" else self.archive.save_photo(data)
+            if op=="archive-load":
+                return self.archive.load_photo(data["photo_id"],data.get("rev"))
+            if op in ("archive-save-sensor","archive-sensor-history"):
+                pid=store.ident(data,"position_id")
+                with closing(store.db_connect(self.db)) as conn: manage.assert_position(conn,pid)
+                if op=="archive-save-sensor":
+                    return self.archive.save_sensor(pid,data["csv"],sensor_days(data),data["gap_seconds"])
+                sensor.offset(data["offset"])
+                return self.archive.sensor_history(pid,data["start"],data["end"],data["offset"])
+            raise ValueError("unknown archive operation")
         if op in ("preview","apply"):
             if op=="apply": self.allow_write(data)
             return manage.batch(self.db,data["batch"],op=="apply")
@@ -55,7 +75,7 @@ class App:
                 for p in positions:
                     p["latest_measurement"]=manage.latest(conn,"measurement",day,position_id=p["position_id"])
                 return {"plan":plan,"plants":store.list_records(conn,"plant"),
-                        "positions":positions,"write_enabled":self.write}
+                        "positions":positions,"write_enabled":self.write,"archive_enabled":self.archive is not None}
             if op=="fertilizer":
                 profile=data["profile"]
                 pid=store.ident(profile,"plant_id")
@@ -86,7 +106,7 @@ def sensor_days(data):
     return [sensor.summarize(rows,(first+timedelta(days=i)).isoformat(),data["offset"],data["gap_seconds"]) for i in range(count)]
 
 class Handler(BaseHTTPRequestHandler):
-    server_version="HoyaLocal/1.6"
+    server_version="HoyaLocal/1.7"
     sys_version=""
     protocol_version="HTTP/1.0"
     def log_message(self,*args): pass # no private record paths, data or token in logs
@@ -142,7 +162,8 @@ class Handler(BaseHTTPRequestHandler):
             lengths=self.headers.get_all("Content-Length") or []
             if len(lengths)!=1: raise ValueError("one content length required")
             size=int(lengths[0])
-            if not 0<size<=MAX_BODY:
+            limit=archive.MAX_ARCHIVE_BODY if self.path=="/api/archive-save-photo" else MAX_BODY
+            if not 0<size<=limit:
                 self.json_reply(413,{"error":"request too large or empty"})
                 return
             raw=self.rfile.read(size)
@@ -167,10 +188,11 @@ def main():
     p.add_argument("--db",required=True,help="existing private schema 2 database")
     p.add_argument("--port",type=int,default=0,help="0 chooses free local port")
     p.add_argument("--write",action="store_true",help="enable explicitly confirmed database changes")
+    p.add_argument("--archive-dir",help="existing private directory outside Git; archive created only on confirmed save")
     p.add_argument("--no-browser",action="store_true")
     a=p.parse_args()
     try:
-        app=App(a.db,a.write)
+        app=App(a.db,a.write,a.archive_dir)
         with server(app,a.port) as srv:
             print(f"Local workbench: {srv.origin}/ | {'write enabled' if a.write else 'read only'} | Ctrl+C to stop",flush=True)
             if not a.no_browser: webbrowser.open(srv.origin+"/")

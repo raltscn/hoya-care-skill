@@ -16,7 +16,7 @@ class Structure(unittest.TestCase):
     def test_metadata_and_unique_example(self):
         s = (SKILL/"SKILL.md").read_text(encoding="utf-8")
         self.assertRegex(s, r"(?m)^name: hoya-care$")
-        self.assertRegex(s, r'(?m)^  version: "1\.6\.0"$')
+        self.assertRegex(s, r'(?m)^  version: "1\.7\.0"$')
         self.assertRegex(s, r"(?m)^description: .+")
         self.assertTrue((SKILL/"LICENSE").is_file())
         self.assertIn("$hoya-care", (SKILL/"agents/openai.yaml").read_text(encoding="utf-8"))
@@ -31,7 +31,7 @@ class Structure(unittest.TestCase):
                 target = p.parent / link.split("#",1)[0]
                 self.assertTrue(target.exists(), f"{p}: {link}")
     def test_modules(self):
-        for name in ("vpd-management","leaf-texture","leaf-morphology","compact-growth","coloration","silver-splash","variegation","multi-goal","growth-stages","calculators","codex-workflow","collection-data","rack-matching","html-atlas","daily-management","visual-diagnosis","sensor-data","adaptive-review","workbench"):
+        for name in ("vpd-management","leaf-texture","leaf-morphology","compact-growth","coloration","silver-splash","variegation","multi-goal","growth-stages","calculators","codex-workflow","collection-data","rack-matching","html-atlas","daily-management","visual-diagnosis","sensor-data","adaptive-review","workbench","workbench-pro"):
             self.assertTrue((SKILL/"references"/(name+".md")).is_file())
         self.assertTrue((SKILL/"assets/experiment-log.csv").is_file())
     def test_package_excludes_unlisted_private_files(self):
@@ -41,19 +41,19 @@ class Structure(unittest.TestCase):
             (clone/"assets"/"personal-records.json").write_text('{"secret":"test"}',encoding="utf-8")
             out=Path(tmp)/"out"
             build.build(out,clone)
-            with zipfile.ZipFile(out/"hoya-care-standard-v1.6.0.zip") as z:
+            with zipfile.ZipFile(out/"hoya-care-standard-v1.7.0.zip") as z:
                 self.assertNotIn("hoya-care/assets/personal-records.json",z.namelist())
                 self.assertIn("hoya-care/scripts/hoya_manage.py",z.namelist())
-                for rel in ("scripts/hoya_workbench.py","assets/workbench.html","assets/workbench.js","assets/workbench.css"):
+                for rel in ("scripts/hoya_workbench.py","assets/workbench.html","assets/workbench.js","assets/workbench.css","assets/workbench-pro.js","scripts/hoya_archive.py","scripts/start-workbench.ps1"):
                     self.assertIn("hoya-care/"+rel,z.namelist())
-            self.assertNotIn("personal-records.json",(out/"hoya-care-single-v1.6.0.md").read_text(encoding="utf-8"))
+            self.assertNotIn("personal-records.json",(out/"hoya-care-single-v1.7.0.md").read_text(encoding="utf-8"))
     def test_packages(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             a,b = Path(a),Path(b)
             build.build(a)
             build.build(b)
             for name,prefix in (("standard","hoya-care/"),):
-                f = f"hoya-care-{name}-v1.6.0.zip"
+                f = f"hoya-care-{name}-v1.7.0.zip"
                 self.assertEqual((a/f).read_bytes(),(b/f).read_bytes())
                 with zipfile.ZipFile(a/f) as z:
                     self.assertIsNone(z.testzip())
@@ -61,7 +61,7 @@ class Structure(unittest.TestCase):
                     self.assertEqual(set(z.namelist()),set(expected))
                     for name,data in expected.items():
                         self.assertEqual(z.read(name),data)
-            single = "hoya-care-single-v1.6.0.md"
+            single = "hoya-care-single-v1.7.0.md"
             self.assertEqual((a/single).read_bytes(),(b/single).read_bytes())
             self.assertIn("Source: references/vpd-management.md",(a/single).read_text(encoding="utf-8"))
             self.assertIn("Source: references/peters-fertilizer.md",(a/single).read_text(encoding="utf-8"))

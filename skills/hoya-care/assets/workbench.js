@@ -51,12 +51,12 @@ function renderPlants(){
 function renderRack(){
   const out=$("rackCards");out.replaceChildren();
   for(const pos of [...state.snapshot.positions,{position_id:null,name:"未分配"}]){
-    const card=node("article");card.append(node("h3",pos.name),node("p",pos.position_id||"未分配","muted"));
+    const card=node("article");card.dataset.position=pos.position_id||"";card.classList.add("rack-target");card.addEventListener("dragover",e=>e.preventDefault());card.addEventListener("drop",e=>{e.preventDefault();const pid=e.dataTransfer.getData("text/x-hoya-plant");if(!plantById(pid))return;$("placementPlant").value=pid;$("placementPosition").value=card.dataset.position;show("dragPreview",plantById(pid).display_name+" → "+pos.name+"（待确认；实际移动后才保存）");$("placementDate").focus()});card.append(node("h3",pos.name),node("p",pos.position_id||"未分配","muted"));
     const m=pos.latest_measurement;
     if(m){card.append(node("p",m.date+" · "+m.basis,"muted"),node("pre",JSON.stringify(m.measured,null,2)))}
     else card.append(node("p","无实测记录","muted"));
     for(const p of state.snapshot.plan.plants.filter(p=>p.rack.position_id===pos.position_id)){
-      card.append(node("p",p.display_name+" · "+rackNames[p.rack.status]));
+      const chip=node("p",p.display_name+" · "+rackNames[p.rack.status],"rack-chip");chip.draggable=true;chip.addEventListener("dragstart",e=>e.dataTransfer.setData("text/x-hoya-plant",p.plant_id));card.append(chip);
       if(p.rack.reasons?.length)card.append(node("small",p.rack.reasons.join("；"),"muted"));
     }out.append(card);
   }
@@ -76,15 +76,19 @@ async function refresh(){
   for(const id of ["recordPlant","placementPlant","fertPlant"])opts(id,choices);
   opts("placementPosition",[["","未分配"],...s.positions.map(p=>[p.position_id,p.name])]);
   opts("measurePosition",s.positions.map(p=>[p.position_id,p.name]));
+  opts("archivePlant",choices);opts("sensorPosition",s.positions.map(p=>[p.position_id,p.name]));
+  show("archiveStatus",s.archive_enabled?(s.write_enabled?"私有档案已配置 · 保存需确认":"私有档案已配置 · 只读"):"未配置私有档案；仅浏览器内标注");
+  for(const id of ["archiveRefresh","archiveLoadA","archiveLoadB","sensorHistory"])$(id).disabled=!s.archive_enabled;
+  for(const id of ["archiveSaveA","archiveSaveB","sensorArchiveSave"])$(id).disabled=!(s.archive_enabled&&s.write_enabled);
   for(const id of ["savePlant","saveRecord","savePlacement","saveRack","saveMeasure","batchApply"])$(id).disabled=!s.write_enabled;
   renderPlants();renderRack();renderLabelSelect();
   status("已读取本地收藏。未修改数据。");
 }
 async function commitBatch(batch){
   const out=await api("preview",{batch});show("batchOut",out);
-  if(!state.snapshot.write_enabled){status("只读模式，预检通过但不会写入。");return}
-  if(!confirm("预检完成。确认写入真实本地数据库？\n"+JSON.stringify(out.counts,null,2)))return;
-  show("batchOut",await api("apply",{batch,confirm:true}));await refresh();status("记录已写入本地数据库。");
+  if(!state.snapshot.write_enabled){status("只读模式，预检通过但不会写入。");return false}
+  if(!confirm("预检完成。确认写入真实本地数据库？\n"+JSON.stringify(out.counts,null,2)))return false;
+  show("batchOut",await api("apply",{batch,confirm:true}));await refresh();status("记录已写入本地数据库。");return true;
 }
 bind("refresh",refresh);bind("search",renderPlants,"input");bind("newPlant",()=>loadPlant(null));
 bind("savePlant",async()=>{
@@ -111,11 +115,11 @@ bind("batchPreview",async()=>{const text=value("batchText"),out=await api("previ
 bind("batchApply",async()=>{const text=value("batchText");if(state.preview!==text)throw Error("请先预检当前内容");await commitBatch(JSON.parse(text));state.preview=null});
 bind("saveRack",()=>commitBatch({position:[{position_id:value("rackId"),name:value("rackName")}]}));
 bind("saveMeasure",()=>{const measured={};for(const [k] of rangeKeys){const a=numeric("range_"+k+"_min"),b=numeric("range_"+k+"_max");if((a===null)!==(b===null))throw Error("范围需要同时填写最低与最高");measured[k]=a===null?null:[a,b]}return commitBatch({measurement:[{record_id:rid(),date:value("measureDate"),position_id:value("measurePosition"),basis:value("measureBasis"),method:value("measureMethod"),measured}]})});
-bind("savePlacement",()=>commitBatch({placement:[{record_id:rid(),date:value("placementDate"),plant_id:value("placementPlant"),position_id:value("placementPosition")||null}]}));
+bind("savePlacement",async()=>{if(await commitBatch({placement:[{record_id:rid(),date:value("placementDate"),plant_id:value("placementPlant"),position_id:value("placementPosition")||null}]}))show("dragPreview","")});
 bind("fertFile",async()=>{$("fertJson").value=await readTextFile($("fertFile"))},"change");
 bind("fertCalc",async()=>{const profile=JSON.parse(value("fertJson"));if(profile.plant_id&&profile.plant_id!==value("fertPlant"))throw Error("档案植株编号与当前选择不一致");profile.plant_id=value("fertPlant");show("fertOut",await api("fertilizer",{as_of:value("day"),profile}))});
 function renderLabels(){
-  const out=$("printArea");out.replaceChildren();
+  const out=$("printArea");out.replaceChildren();const copies=Number(value("labelCopies"));if(!Number.isInteger(copies)||copies<1||copies>10)throw Error("份数须为1–10");const height=value("labelHeight");if(!["15","18","22"].includes(height))throw Error("标签高度不支持");
   for(const c of $("labelSelect").querySelectorAll("input:checked")){
     const p=plantById(c.value);if(!p)continue;
     const card=node("div",undefined,"label-card"),latin=node("div",undefined,"latin");
@@ -124,16 +128,18 @@ function renderLabels(){
     const m=name.match(/^(?:Hoya|H\.)\s+([a-z][a-z-]*)(.*)$/);
     if(m&&m[1]!=="sp"&&m[1]!=="aff"&&m[1]!=="cf"){latin.append(node("i","H. "+m[1]),document.createTextNode(m[2]))}
     else latin.textContent=name;
-    card.append(latin,node("div",p.display_name,"cn"));out.append(card);
+    card.classList.add("label-h"+height);card.append(latin,node("div",p.display_name,"cn"));for(let i=0;i<copies;i++)out.append(card.cloneNode(true));
   }
+  if($("labelCalibration").checked){const rule=node("div","50 mm 校准线","calibration");out.append(rule)}
+  const clipped=Array.from(out.querySelectorAll(".label-card")).some(el=>el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1);if(clipped)status("有标签文字溢出，请改用较高模板或核对名称。",true);
 }
-bind("makeLabels",renderLabels);bind("printLabels",()=>{renderLabels();if(!$("printArea").children.length)throw Error("请选择需要打印的植株");window.print()});
+bind("makeLabels",renderLabels);bind("printLabels",()=>{renderLabels();if(!$("printArea").querySelector(".label-card"))throw Error("请选择需要打印的植株");window.print()});
 
-// Photo content never leaves this page. Raster masks use canvas resolution, not original pixels.
+// Photos stay in the browser unless explicitly archived to the authorized loopback service. Raster masks use canvas resolution, not original pixels.
 function photoState(key){
   const canvas=$("canvas"+key);return {key,canvas,ctx:canvas.getContext("2d"),img:null,hash:null,url:null,mode:"leaf",points:[],leaf:[],silver:[],silverZero:false,length:null,width:null,rect:null,loadId:0};
 }
-function resetMarks(p){p.points=[];p.leaf=[];p.silver=[];p.silverZero=false;p.length=null;p.width=null;p.mode="leaf"}
+function resetMarks(p){p.suggestion=null;p.points=[];p.leaf=[];p.silver=[];p.silverZero=false;p.length=null;p.width=null;p.mode="leaf"}
 function drawPath(ctx,points,closed,stroke,fill){
   if(!points.length)return;
   ctx.beginPath();ctx.moveTo(...points[0]);for(const v of points.slice(1))ctx.lineTo(...v);if(closed)ctx.closePath();
@@ -142,6 +148,7 @@ function drawPath(ctx,points,closed,stroke,fill){
 function drawPhoto(p){
   const c=p.canvas,x=p.ctx;x.clearRect(0,0,c.width,c.height);
   if(p.img&&p.rect)x.drawImage(p.img,...p.rect);
+  if(p.suggestion)drawPath(x,p.suggestion,true,"#ff9830","rgba(255,152,48,.22)");
   for(const poly of p.leaf)drawPath(x,poly,true,"#46e28e","rgba(35,180,100,.15)");
   for(const poly of p.silver)drawPath(x,poly,true,"#ffcf50","rgba(255,200,30,.25)");
   if(p.length)drawPath(x,p.length,false,"#ff7560");
@@ -180,14 +187,15 @@ async function loadPhoto(p,file){
   const url=URL.createObjectURL(file),img=new Image();
   try{img.src=url;await img.decode();if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>40e6)throw Error("图像尺寸超过限制");
     if(id!==p.loadId)return;
-    p.img=img;p.hash=hash;resetMarks(p);
+    p.img=img;p.hash=hash;p.file=file;p.archived=null;resetMarks(p);
+    $("photoDate"+p.key).value="";$("archiveRights").checked=false;
     const scale=Math.min(p.canvas.width/img.naturalWidth,p.canvas.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
     p.rect=[(p.canvas.width-w)/2,(p.canvas.height-h)/2,w,h];drawPhoto(p);
     $("photoComparable").checked=false;show("photoCompare","照片已更新，请重新确认比较条件。");
   }finally{URL.revokeObjectURL(url)}
 }
 function finish(p){
-  if(["leaf","silver"].includes(p.mode)&&p.points.length>=3){p[p.mode].push(p.points.slice());if(p.mode==="silver")p.silverZero=false;p.points=[];drawPhoto(p)}
+  if(["leaf","silver"].includes(p.mode)&&p.points.length>=3){if(p.points.length>10000){status("标注点数超过限制。",true);return}p[p.mode].push(p.points.slice());if(p.mode==="silver")p.silverZero=false;p.points=[];drawPhoto(p)}
 }
 for(const key of ["A","B"]){
   const p=photoState(key);state.photos[key]=p;
@@ -197,11 +205,14 @@ for(const key of ["A","B"]){
   drop.addEventListener("drop",async e=>{e.preventDefault();try{await loadPhoto(p,e.dataTransfer.files[0])}catch(err){status(err.message,true)}});
   $("tools"+key).addEventListener("click",e=>{
     const mode=e.target.dataset.mode;if(!mode)return;
-    if(mode==="clear")resetMarks(p);else if(mode==="zero"){if(!p.img||!p.leaf.length){status("请先完成叶片轮廓。",true);return}p.silver=[];p.points=[];p.silverZero=true}else if(mode==="finish")finish(p);else{p.points=[];p.mode=mode}drawPhoto(p)
+    if(mode==="undo"){
+      if(p.points.length)p.points.pop();else if(p.mode==="leaf"){p.leaf.pop();p.silver=[];p.silverZero=false}else if(p.mode==="silver"){p.silver.pop();p.silverZero=false}else if(["length","width"].includes(p.mode))p[p.mode]=null;else p.suggestion=null
+    }else if(mode==="assist"){p.mode=mode;p.points=[];p.suggestion=null}else if(mode==="accept"){if(!p.suggestion){status("尚无候选轮廓。",true);return}p.leaf=[p.suggestion];p.silver=[];p.silverZero=false;p.length=null;p.width=null;p.suggestion=null;p.points=[];p.mode="leaf"}else if(mode==="reject"){p.suggestion=null;p.mode="leaf";p.points=[]}else if(mode==="clear")resetMarks(p);else if(mode==="zero"){p.suggestion=null;if(!p.img||!p.leaf.length){status("请先完成叶片轮廓。",true);return}p.silver=[];p.points=[];p.silverZero=true}else if(mode==="finish")finish(p);else{p.points=[];p.suggestion=null;p.mode=mode}drawPhoto(p)
   });
   p.canvas.addEventListener("click",e=>{
     if(!p.img)return;const r=p.canvas.getBoundingClientRect(),pt=[(e.clientX-r.left)/r.width*p.canvas.width,(e.clientY-r.top)/r.height*p.canvas.height];
     const [x,y,w,h]=p.rect;if(pt[0]<x||pt[0]>x+w||pt[1]<y||pt[1]>y+h)return;
+    if(p.mode==="assist"){try{p.suggestion=assistContour(p,pt,Number(value("tolerance"+key)));drawPhoto(p);status("候选轮廓仅为颜色辅助，请人工核对后确认。")}catch(err){p.suggestion=null;drawPhoto(p);status(err.message,true)}return}
     p.points.push(pt);
     if(["length","width"].includes(p.mode)&&p.points.length===2){p[p.mode]=p.points.slice();p.points=[]}
     drawPhoto(p)
@@ -211,7 +222,9 @@ for(const key of ["A","B"]){
 function comparePhoto(){
   const a=state.photos.A,b=state.photos.B;
   if(!a.img||!b.img||!$("photoComparable").checked||!value("photoCohort"))throw Error("请加载两张照片并人工确认可比条件");
+  if(a.points.length||b.points.length||a.suggestion||b.suggestion)throw Error("请先完成或丢弃候选标注");
   if(a.hash===b.hash||!value("photoDateA")||!value("photoDateB")||value("photoDateA")>=value("photoDateB"))throw Error("需要不同照片及递增拍摄日期");
+  if(a.archived&&b.archived&&(a.archived.plant_id!==b.archived.plant_id||a.archived.cohort!==b.archived.cohort))throw Error("归档植株或样本说明不同，不能比较");
   const x=annotation(a),y=annotation(b),diff={};
   for(const k of ["projected_ratio","annotated_silver_pct"])if(k in x.annotations&&k in y.annotations)diff[k]={before:x.annotations[k],after:y.annotations[k],change:y.annotations[k]-x.annotations[k],unit:k==="annotated_silver_pct"?"百分点":"投影比"};
   if(!Object.keys(diff).length)throw Error("没有共同已完成的标注指标");

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 — 2026-12-09
+
+- Add opt-in private photo archive (separate SQLite file), original-byte hashing, immutable annotation revisions, concurrent edit checks, reload/edit and explicit write confirmation.
+- Add browser-side radial color contour proposal with manual confirmation, mark undo, rack drag preview, label height/copies/calibration and Windows PowerShell launch helper.
+- Persist per-position daily sensor summaries with original CSV hash, reject conflicting days, render up to 366 days with gaps.
+- Add archive regression and actual Chrome browser E2E tests; preserve schema 2, V1.1–V1.6 functionality and sole Violet example. No automatic diagnosis or remote device integration.
+
+
 ## 1.6.0 — 2026-12-08
 
 - Add local browser workbench with collection editing, confirmed check/event imports, actual rack positions and measurements, fertilizer arithmetic and two-line label printing.

@@ -69,3 +69,8 @@ Run automated tests using python -m unittest discover -s tests -v. Manual client
 - Load sensor CSV with complete/incomplete days, inspect chart gaps and coverage table. Confirm fertilizer mode arithmetic and actual event history.
 - Select multiple plants and print preview at 100%, check 50 mm widths with physical ruler and label overflow; browser settings can alter scale.
 - Check loopback only, no external requests, CSRF/Host/token protections, no auto writes or migration. Close local server with Ctrl+C. Device integration and aggregate biological score intentionally deferred.
+
+## v1.7 Pro browser and Codex acceptance
+- Run real Chrome via tests/browser_workbench.py with synthetic images/temporary DB. Check read-only, rack drag preview then explicit write, file input and drop, contour suggestion/accept, archive revision and reload across restart, comparisons, downloads, sensor gaps, fertilizer, print CSS, no external HTTP/page errors. Separate user-run test with authorized real photos and printer.
+- Test archive path outside Git, collection binding, SHA256, bounded marks, write gate, immutable revisions, conflict rollback and sensor duplicate/conflict. No implicit schema migration or private files in package.
+- Test Windows helper with user-provided real paths; do not change execution policy or auto-start. Use actual Codex to inspect authorized photos; contour heuristic is not a classifier.
