@@ -107,7 +107,7 @@ def run():
             print("PASS actual browser: rack drag preview and confirmed placement")
             tab(page,"photos")
             page.locator("#photoA").set_input_files(str(a))
-            page.wait_for_function("state.photos.A.img !== null")
+            expect(page.locator("#canvasA")).to_have_attribute("data-photo-hash", __import__("hashlib").sha256(a.read_bytes()).hexdigest())
             page.locator("#toolsA [data-mode=assist]").click()
             click_canvas(page,"A",240,180)
             wait_status(page,"候选轮廓")
@@ -133,7 +133,7 @@ def run():
             # Real file-drop event using a synthetic authorized test image.
             payload=list(b.read_bytes())
             page.locator("#dropB").evaluate("(el,bytes)=>{const dt=new DataTransfer();dt.items.add(new File([new Uint8Array(bytes)],'later.png',{type:'image/png'}));el.dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:dt,cancelable:true}))}",payload)
-            page.wait_for_function("state.photos.B.img !== null && state.photos.B.hash !== state.photos.A.hash")
+            expect(page.locator("#canvasB")).to_have_attribute("data-photo-hash", __import__("hashlib").sha256(b.read_bytes()).hexdigest())
             page.locator("#toolsB [data-mode=assist]").click();click_canvas(page,"B",240,180)
             wait_status(page,"候选轮廓")
             page.locator("#toolsB [data-mode=accept]").click()

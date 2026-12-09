@@ -188,6 +188,7 @@ async function loadPhoto(p,file){
   try{img.src=url;await img.decode();if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>40e6)throw Error("图像尺寸超过限制");
     if(id!==p.loadId)return;
     p.img=img;p.hash=hash;p.file=file;p.archived=null;resetMarks(p);
+    p.canvas.dataset.photoHash=hash;
     $("photoDate"+p.key).value="";$("archiveRights").checked=false;
     const scale=Math.min(p.canvas.width/img.naturalWidth,p.canvas.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
     p.rect=[(p.canvas.width-w)/2,(p.canvas.height-h)/2,w,h];drawPhoto(p);
